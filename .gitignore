@@ -1,0 +1,18 @@
+# 依赖
+node_modules/
+
+# 构建产物
+out/
+dist/
+*.tsbuildinfo
+
+# 系统
+.DS_Store
+
+# Python（本地 OCR 服务的缓存）
+python/__pycache__/
+python/*.pyc
+
+# 本地配置 / 密钥
+.env
+.env.*

@@ -1,0 +1,97 @@
+/* ============================================================
+   主题：浅色「柔和便当盒」/ 深色「毛玻璃幻彩」
+   —— 按 DeepSeek 那版 V3 / V4 的设计稿落地
+
+   变量只有一套名字，靠 <html data-theme="dark"> 切换。
+   目前作用于孩子端首页和统一顶栏；其它页面往后逐步接入。
+   ============================================================ */
+
+:root {
+  --th-bg: #f4f1ea;
+  --th-text: #2c3e35;
+  --th-text-sub: #6a7b72;
+  --th-text-faint: #9aa5a1;
+
+  --th-card: #ffffff;
+  --th-card-border: rgba(255, 255, 255, 0.8);
+  --th-card-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+
+  --th-pill: #ffffff;
+  --th-pill-text: #2c3e35;
+  --th-pill-border: transparent;
+  --th-pill-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+
+  --th-logo-bg: #2c3e35;
+  --th-brand: #2c3e35;
+
+  --th-hero-bg: #e8efe9;
+  --th-hero-text: #1a3c34;
+  --th-hero-sub: rgba(26, 60, 52, 0.62);
+  --th-hero-splash: #d0e1d6;
+  --th-btn-main: #2c3e35;
+  --th-btn-main-text: #ffffff;
+  --th-icon-btn: rgba(255, 255, 255, 0.6);
+
+  --th-badge: #ff5252;
+  --th-badge-shadow: 0 4px 12px rgba(255, 82, 82, 0.3);
+
+  /* 苹果常用的弹性曲线 */
+  --th-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --th-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+:root[data-theme='dark'] {
+  --th-bg: #0f172a;
+  --th-text: #f8fafc;
+  --th-text-sub: rgba(255, 255, 255, 0.6);
+  --th-text-faint: rgba(255, 255, 255, 0.42);
+
+  --th-card: rgba(255, 255, 255, 0.03);
+  --th-card-border: rgba(255, 255, 255, 0.08);
+  --th-card-shadow: 0 16px 32px rgba(0, 0, 0, 0.2);
+
+  --th-pill: rgba(255, 255, 255, 0.05);
+  --th-pill-text: #f8fafc;
+  --th-pill-border: rgba(255, 255, 255, 0.1);
+  --th-pill-shadow: none;
+
+  --th-logo-bg: rgba(255, 255, 255, 0.1);
+  --th-brand: #f8fafc;
+
+  --th-hero-bg: rgba(255, 255, 255, 0.03);
+  --th-hero-text: #f8fafc;
+  --th-hero-sub: rgba(255, 255, 255, 0.6);
+  --th-hero-splash: rgba(139, 92, 246, 0.16);
+  --th-btn-main: #3b82f6;
+  --th-btn-main-text: #ffffff;
+  --th-icon-btn: rgba(255, 255, 255, 0.05);
+
+  --th-badge: #ef4444;
+  --th-badge-shadow: 0 4px 12px rgba(239, 68, 68, 0.5);
+}
+
+/* 深色时那层缓慢旋转的极光，透过毛玻璃卡片折射出来 */
+@keyframes th-aurora-turn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+:root[data-theme='dark'] body::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.15), transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.15), transparent 40%),
+    radial-gradient(circle at 20% 80%, rgba(236, 72, 153, 0.1), transparent 40%);
+  animation: th-aurora-turn 30s linear infinite;
+  z-index: -1;
+  pointer-events: none;
+}

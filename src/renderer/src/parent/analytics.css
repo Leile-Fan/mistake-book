@@ -1,0 +1,359 @@
+/* ============================================================
+   家长端 · 错因分析
+   ============================================================ */
+
+.pa-root {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ------------------------------ KPI ------------------------------ */
+
+.pa-kpis {
+  display: flex;
+  gap: 13px;
+  flex-shrink: 0;
+}
+
+.pa-kpi {
+  flex: 1;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid var(--pw-line);
+  border-radius: 18px;
+  padding: 18px 22px;
+}
+
+.pa-kpi-label {
+  font-size: 12px;
+  color: var(--pw-faint);
+}
+
+.pa-kpi-row {
+  margin-top: 10px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.pa-kpi-num {
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--pw-ink);
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.pa-kpi-num--sm {
+  font-size: 21px;
+  letter-spacing: 0;
+}
+
+.pa-kpi-unit {
+  font-size: 12.5px;
+  color: #8a8378;
+  padding-bottom: 2px;
+}
+
+.pa-kpi-delta {
+  margin-left: auto;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.pa-kpi-delta.is-warn {
+  background: #fbf0e2;
+  color: var(--pw-warn);
+}
+
+/* ------------------------------ 中部 ------------------------------ */
+
+.pa-mid {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 14px;
+}
+
+.pa-dist {
+  width: 58%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.pa-bars {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.pa-dist-empty {
+  color: var(--pw-faint);
+  font-size: 13px;
+  padding: 20px 0;
+}
+
+.pa-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pa-bar-label {
+  width: 88px;
+  flex-shrink: 0;
+  text-align: right;
+  font-size: 12.5px;
+  color: #3a4a46;
+}
+
+.pa-bar-track {
+  flex: 1;
+  height: 24px;
+  border-radius: 7px;
+  background: #f5f2ea;
+  overflow: hidden;
+}
+
+.pa-bar-fill {
+  height: 100%;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 9px;
+  min-width: 26px;
+  transition: width 0.25s ease;
+}
+
+.pa-bar-fill span {
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 600;
+}
+
+.pa-bar-count {
+  width: 28px;
+  flex-shrink: 0;
+  font-size: 12px;
+  color: #b5aea1;
+}
+
+/* 右列 */
+.pa-right {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pa-insight {
+  flex: 1;
+  border-radius: 20px;
+  background: var(--pw-deep);
+  padding: 22px 24px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pa-insight::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  bottom: -70px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.pa-insight-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.pa-insight-p {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.pa-insight-p b {
+  color: #fff;
+  font-weight: 600;
+}
+
+.pa-insight-hl {
+  color: #f2c14e;
+  font-weight: 600;
+}
+
+/* 掌握度 */
+.pa-mastery {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+  height: 140px;
+  padding: 18px 24px;
+}
+
+.pa-ring-wrap {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  flex-shrink: 0;
+}
+
+.pa-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pa-ring-num {
+  font-size: 23px;
+  font-weight: 600;
+  color: var(--pw-ink);
+}
+
+.pa-ring-label {
+  font-size: 10px;
+  color: var(--pw-faint);
+  margin-top: 2px;
+}
+
+.pa-legend {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pa-lg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--pw-muted);
+}
+
+.pa-lg b {
+  margin-left: auto;
+  color: #3a4a46;
+}
+
+.pa-lg-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.pa-lg-note {
+  font-size: 11px;
+  color: #b5aea1;
+  padding-left: 17px;
+}
+
+/* ------------------------------ 趋势 ------------------------------ */
+
+.pa-trend {
+  height: 210px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 24px;
+}
+
+.pa-trend-head {
+  display: flex;
+  align-items: center;
+}
+
+.pa-trend-legend {
+  margin-left: auto;
+  display: flex;
+  gap: 16px;
+}
+
+.pa-li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: #8a8378;
+}
+
+.pa-chart {
+  margin-top: 10px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pa-chart svg {
+  flex: 1;
+  min-height: 0;
+}
+
+.pa-chart-labels {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 18px 0;
+}
+
+.pa-chart-labels span {
+  font-size: 10.5px;
+  color: #b5aea1;
+}
+
+/* 只有一两条错因时别把条形撑到整列高 */
+.pa-bars {
+  align-content: flex-start;
+}
+
+/* 看完分析直接去定计划 */
+.pa-to-plan {
+  margin-top: 14px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 11px;
+  border: 1px solid #d5e0d9;
+  background: #f1f7f3;
+  color: #2b5a4f;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pa-to-plan:hover {
+  background: #e6f2ec;
+  border-color: #bcd8c9;
+}

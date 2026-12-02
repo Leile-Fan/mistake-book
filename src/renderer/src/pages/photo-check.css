@@ -1,0 +1,847 @@
+/* ============================================================
+   拍完检查
+   ============================================================ */
+
+.pc-root {
+  --pc-ink: #16332f;
+  --pc-deep: #16403c;
+  --pc-paper: #f5f2ea;
+  --pc-line: #ebe6dc;
+  --pc-muted: #6f7c78;
+  --pc-faint: #9aa5a1;
+  --pc-ok: #2e7d5b;
+  --pc-warn: #b06e22;
+
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  background: var(--pc-paper);
+  font-family: "PingFang SC", "Hiragino Sans GB", sans-serif;
+  color: var(--pc-ink);
+}
+
+/* ------------------------------ 顶栏 ------------------------------ */
+
+.pc-top {
+  height: 64px;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.pc-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--pc-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pc-brand {
+  margin-left: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--pc-deep);
+  flex-shrink: 0;
+}
+
+.pc-exit {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid #e6e1d6;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--pc-muted);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.pc-exit:hover {
+  background: #fff;
+}
+
+/* ------------------------------ 主体 ------------------------------ */
+
+.pc-main {
+  flex: 1;
+  min-height: 0;
+  padding: 0 40px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.pc-cols {
+  margin-top: 4px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 18px;
+}
+
+/* ------------------------------ 照片 ------------------------------ */
+
+.pc-photo-card {
+  flex: 1.25;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--pc-line);
+  border-radius: 22px;
+  padding: 12px;
+}
+
+/* 竖排缩略图在左，大图占剩下的 */
+.pc-photo-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 12px;
+}
+
+/* 图区：图片按真实比例居中，上面叠校正层 */
+.pc-shot {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid #efebe1;
+  border-radius: 14px;
+  background: #fcfbf7;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.pc-shot-inner {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  line-height: 0;
+}
+
+.pc-shot-inner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  user-select: none;
+  border-radius: 6px;
+  /* 卷子是白底，跟卡片白贴一起分不清边界，加一道淡边 */
+  box-shadow: 0 0 0 1px #ece7db, 0 6px 20px rgba(30, 40, 35, 0.06);
+  cursor: zoom-in;
+}
+
+/* 校正层：四边形 + 四个可拖的角 */
+.pc-corners {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.pc-corner-poly {
+  fill: rgba(46, 125, 91, 0.1);
+  stroke: #2e7d5b;
+  stroke-width: 2;
+  stroke-dasharray: 7 5;
+  vector-effect: non-scaling-stroke;
+}
+
+.pc-corner-dot {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2.5px solid #16403c;
+  box-shadow: 0 2px 8px rgba(20, 40, 34, 0.28);
+  cursor: grab;
+  touch-action: none;
+  z-index: 3;
+}
+
+.pc-corner-dot:active {
+  cursor: grabbing;
+  transform: scale(1.18);
+  background: #e6f2ec;
+}
+
+/* 手动框题 */
+.pc-frame-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.pc-frame {
+  position: absolute;
+  z-index: 2;
+  border: 2px solid #1d514a;
+  border-radius: 4px;
+  background: rgba(46, 125, 91, 0.12);
+  pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+.pc-frame--pending {
+  border-style: dashed;
+  background: rgba(46, 125, 91, 0.18);
+}
+
+.pc-frame-no {
+  position: absolute;
+  left: -2px;
+  top: -19px;
+  min-width: 18px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 5px;
+  background: #1d514a;
+  color: #fff;
+  font-size: 10.5px;
+  line-height: 17px;
+  text-align: center;
+}
+
+.pc-frame-del {
+  position: absolute;
+  right: -8px;
+  top: -8px;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  background: #b0463c;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.pc-tool.is-on {
+  background: #16403c;
+  color: #fff;
+}
+
+/* 悬浮工具条 */
+.pc-shot-tools {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 4px 18px rgba(20, 40, 34, 0.16);
+  backdrop-filter: blur(8px);
+  z-index: 4;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+
+.pc-shot:hover .pc-shot-tools,
+.pc-shot-tools.is-pinned {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pc-tool {
+  height: 31px;
+  padding: 0 11px;
+  border: none;
+  border-radius: 9px;
+  background: #f1f0ea;
+  color: #3f5a52;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pc-tool:hover:not(:disabled) {
+  background: #e8e6dd;
+}
+
+.pc-tool--primary {
+  background: #16403c;
+  color: #fff;
+}
+
+.pc-tool--primary:hover:not(:disabled) {
+  background: #1d514a;
+}
+
+.pc-tool:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pc-tool-hint {
+  font-size: 12px;
+  color: #6f7c78;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+/* 缩略图：竖排在左 */
+.pc-thumbs {
+  width: 62px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  overflow-y: auto;
+  padding: 2px 0 2px 2px;
+}
+
+.pc-thumbs::-webkit-scrollbar {
+  width: 0;
+}
+
+.pc-thumb {
+  position: relative;
+  width: 46px;
+  height: 58px;
+  padding: 2px;
+  border-radius: 8px;
+  border: 1px solid #eeeae0;
+  background: #faf8f2;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease;
+}
+
+.pc-thumb:hover {
+  border-color: #d8d2c4;
+}
+
+.pc-thumb.is-current {
+  border: 2px solid var(--pc-deep);
+  padding: 1px;
+}
+
+.pc-thumb-btn {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 5px;
+  display: block;
+}
+
+.pc-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 5px;
+  display: block;
+}
+
+.pc-thumb-no {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  min-width: 13px;
+  height: 13px;
+  padding: 0 3px;
+  border-radius: 4px;
+  background: rgba(22, 64, 60, 0.72);
+  color: #fff;
+  font-size: 9px;
+  line-height: 13px;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+.pc-thumb:hover .pc-thumb-no {
+  opacity: 0;
+}
+
+/* 缩略图右上角的删除：hover 才出来，第一下变红，第二下真删 */
+.pc-thumb-del {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: rgba(60, 72, 68, 0.72);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.12s ease, transform 0.12s ease, background 0.12s ease;
+}
+
+.pc-thumb:hover .pc-thumb-del,
+.pc-thumb-del.is-arming {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.pc-thumb-del:hover {
+  background: #b0463c;
+}
+
+.pc-thumb-del.is-arming {
+  background: #b0463c;
+  box-shadow: 0 0 0 3px rgba(176, 70, 60, 0.18);
+}
+
+/* 文字题卡片 */
+.pc-thumb--text {
+  background: #eef3f1;
+  border-color: #dfe8e4;
+}
+
+.pc-thumb-text {
+  width: 100%;
+  height: 100%;
+  padding: 5px 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-family: inherit;
+}
+
+.pc-thumb-mark {
+  width: 20px;
+  height: 20px;
+  border-radius: 7px;
+  background: var(--pc-deep);
+  color: #fff;
+  font-size: 11px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.pc-thumb-subj {
+  font-size: 10px;
+  color: #4a5a55;
+  letter-spacing: -0.3px;
+}
+
+/* 末尾的加号 */
+.pc-thumb-add {
+  width: 46px;
+  height: 58px;
+  padding: 0;
+  border: 1px dashed #d8d2c4;
+  border-radius: 8px;
+  background: transparent;
+  color: #a8b1ad;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.pc-thumb-add:hover:not(:disabled) {
+  border-color: var(--pc-deep);
+  color: var(--pc-deep);
+  background: #f7f9f8;
+}
+
+.pc-thumb-add:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pc-thumb-label {
+  font-size: 11px;
+  color: var(--pc-faint);
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ------------------------------ 判定 ------------------------------ */
+
+.pc-verdict {
+  /* 只占左侧照片区的约四分之一，剩下的宽度全给图片 */
+  flex: 0 0 22%;
+  min-width: 340px;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--pc-line);
+  border-radius: 22px;
+  padding: 22px 24px;
+}
+
+.pc-badge {
+  width: 66px;
+  height: 66px;
+  border-radius: 21px;
+  background: #e6f2ec;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pc-verdict.is-warn .pc-badge {
+  background: #fbf0e2;
+}
+
+/* 检测中 */
+.pc-checking {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--pc-muted);
+  font-size: 14px;
+}
+
+.pc-spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2.5px solid #e2ece8;
+  border-top-color: #2e7d5b;
+  animation: pc-turn 0.8s linear infinite;
+}
+
+.pc-v-title {
+  margin-top: 16px;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+
+.pc-v-sub {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--pc-muted);
+}
+
+.pc-checks {
+  margin-top: 18px;
+  padding-top: 6px;
+  border-top: 1px solid #f0ede5;
+}
+
+.pc-check {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pc-check-ic {
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  background: #e6f2ec;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pc-check-ic.is-warn {
+  background: #fbf0e2;
+}
+
+.pc-check-label {
+  font-size: 15px;
+  color: #2b3a36;
+}
+
+.pc-check-note {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--pc-ok);
+  text-align: right;
+}
+
+.pc-check-note.is-warn {
+  color: var(--pc-warn);
+}
+
+/* 按钮 */
+.pc-btns {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pc-btn-main {
+  height: 62px;
+  border: none;
+  border-radius: 17px;
+  background: var(--pc-deep);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pc-btn-main:hover {
+  background: #1d514a;
+}
+
+/* 说出来 / 打出来 / 导入 —— 一行三个，都往这一批里加 */
+.pc-add-row {
+  display: flex;
+  gap: 8px;
+}
+
+.pc-add {
+  flex: 1;
+  height: 46px;
+  border: 1px solid #e6e1d6;
+  border-radius: 14px;
+  background: #fdfcf9;
+  color: #3f5a52;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.pc-add:hover:not(:disabled) {
+  border-color: #b9d2c8;
+  background: #f4f8f5;
+}
+
+.pc-add:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pc-add svg {
+  flex-shrink: 0;
+}
+
+.pc-spin {
+  animation: pc-turn 0.9s linear infinite;
+}
+
+@keyframes pc-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pc-btn-sub {
+  height: 54px;
+  border: 1px solid #e0dacc;
+  border-radius: 17px;
+  background: #fff;
+  color: #4a5a55;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.pc-btn-sub:hover {
+  background: #fdfcf9;
+}
+
+.pc-hint {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--pc-faint);
+  text-align: center;
+}
+
+/* 窄窗口 */
+@media (max-width: 1400px) {
+  .pc-verdict {
+    padding: 20px 20px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .pc-root .pc-main,
+  .pc-main {
+    padding: 4px 28px 24px;
+  }
+
+  .pc-verdict {
+    flex: 0 0 300px;
+    min-width: 280px;
+    padding: 18px 18px;
+  }
+
+  .pc-v-title {
+    font-size: 26px;
+  }
+
+  .pc-btn-main {
+    height: 56px;
+    font-size: 15px;
+  }
+}
+
+/* 放回收件箱：比主按钮轻一档 */
+.pc-btn-shelve {
+  border: none;
+  background: transparent;
+  color: var(--pc-faint);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 6px 0;
+  cursor: pointer;
+  text-align: center;
+}
+
+.pc-btn-shelve:hover {
+  color: #1d514a;
+  text-decoration: underline;
+}
+
+/* 版面（单栏 / 双栏 / 三栏） */
+.pc-columns {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.pc-columns-label {
+  font-size: 12.5px;
+  color: var(--pc-faint);
+  flex-shrink: 0;
+}
+
+.pc-columns-opts {
+  display: flex;
+  gap: 6px;
+}
+
+.pc-columns-btn {
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 9px;
+  border: 1px solid #e6e1d6;
+  background: #fdfcf9;
+  font-family: inherit;
+  font-size: 12.5px;
+  color: #5a6a65;
+  cursor: pointer;
+}
+
+.pc-columns-btn:hover {
+  border-color: #b9d2c8;
+}
+
+.pc-columns-btn.is-on {
+  background: var(--pc-deep);
+  border-color: var(--pc-deep);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* 增强开关 */
+.pc-enhance {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 12px;
+  cursor: pointer;
+}
+
+.pc-enhance input {
+  margin-top: 2px;
+  width: 15px;
+  height: 15px;
+  accent-color: var(--pc-deep);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.pc-enhance span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12.5px;
+  color: #4a5a55;
+}
+
+.pc-enhance em {
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--pc-faint);
+}
+
+/* 增强状态的角标：右下角，不挡图 */
+.pc-enhance-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 3;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(22, 64, 60, 0.82);
+  color: #fff;
+  font-size: 11.5px;
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+}
+
+/* 工具条上的「增强」开关 */
+.pc-tool.is-on svg,
+.pc-tool.is-on {
+  color: #fff;
+}

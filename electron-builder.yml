@@ -1,0 +1,30 @@
+appId: com.fanleile.mistakebook
+productName: 我的错题本
+directories:
+  buildResources: build
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!scripts/*'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!{.eslintcache,eslint.config.mjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
+  - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
+  - '!build/icon.iconset/*'
+  - '!build/icon.svg'
+mac:
+  target: dmg
+  icon: build/icon.icns
+  category: public.app-category.education
+  identity: '-'
+  hardenedRuntime: false
+  notarize: false
+  extendInfo:
+    NSCameraUsageDescription: 用于拍摄题目照片
+    NSDocumentsFolderUsageDescription: 用于读取错题照片
+    NSDownloadsFolderUsageDescription: 用于读取错题照片
+dmg:
+  artifactName: ${name}-${version}-${arch}.${ext}
+# ⚠️ 必须关掉：默认会对原生模块（sharp 等）跑 @electron/rebuild，
+# 它会去网上下 prebuild，国内网络经常超时，整个打包就卡死在这儿。
+# 这个项目运行时不需要任何原生模块（SQLite 用的是 Electron 内置的 node:sqlite）。
+npmRebuild: false

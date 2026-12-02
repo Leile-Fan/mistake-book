@@ -1,0 +1,112 @@
+/* ============================================================
+   识别进度
+   ============================================================ */
+
+.rp-root {
+  --rp-deep: #16403c;
+
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f2ea;
+  font-family: "PingFang SC", "Hiragino Sans GB", sans-serif;
+  color: #16332f;
+}
+
+.rp-card {
+  width: 460px;
+  max-width: calc(100% - 48px);
+  padding: 44px 40px 36px;
+  background: #fff;
+  border: 1px solid #ebe6dc;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* 转圈，中间放当前第几张 */
+.rp-ring {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rp-ring-spin {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid #e6f2ec;
+  border-top-color: #2e7d5b;
+  animation: rp-turn 0.95s linear infinite;
+}
+
+@keyframes rp-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.rp-ring-num {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--rp-deep);
+  letter-spacing: -0.5px;
+}
+
+.rp-title {
+  margin-top: 22px;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.rp-step {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: #6f7c78;
+  line-height: 1.6;
+  min-height: 22px;
+}
+
+/* 进度条 */
+.rp-bar {
+  margin-top: 26px;
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: #eef0ec;
+  overflow: hidden;
+}
+
+.rp-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2e7d5b, #4f9d78);
+  transition: width 0.45s ease;
+}
+
+.rp-count {
+  margin-top: 9px;
+  font-size: 12px;
+  color: #a8b1ad;
+}
+
+.rp-note {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid #f2efe7;
+  width: 100%;
+  font-size: 12px;
+  line-height: 1.75;
+  color: #9aa5a1;
+}

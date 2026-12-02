@@ -1,0 +1,560 @@
+/* ============================================================
+   我的错题本（孩子端）
+   科目 → 状态 → 卡片墙 → 挑几道去做错题集
+   ============================================================ */
+
+.ml-root {
+  position: relative;
+  --ml-ink: #16332f;
+  --ml-deep: #16403c;
+  --ml-paper: #f5f2ea;
+  --ml-line: #ebe6dc;
+  --ml-muted: #6f7c78;
+  --ml-faint: #9aa5a1;
+
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--ml-paper);
+  font-family: "PingFang SC", "Hiragino Sans GB", sans-serif;
+  color: var(--ml-ink);
+}
+
+/* ------------------------------ 顶栏 ------------------------------ */
+
+
+
+
+
+
+
+
+/* ------------------------------ 主体 ------------------------------ */
+
+.ml-main {
+  flex: 1;
+  min-height: 0;
+  padding: 0 40px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ml-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.ml-title {
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--ml-ink);
+  letter-spacing: -0.5px;
+}
+
+.ml-sub {
+  font-size: 15px;
+  color: var(--ml-muted);
+}
+
+/* 科目 */
+.ml-subjects {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.ml-subj {
+  height: 54px;
+  padding: 0 22px;
+  border-radius: 17px;
+  background: #fff;
+  border: 1px solid #e4ded1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.12s ease;
+}
+
+.ml-subj span {
+  font-size: 16px;
+  color: #3a4a46;
+}
+
+.ml-subj em {
+  font-style: normal;
+  font-size: 13.5px;
+  color: #a8a196;
+}
+
+.ml-subj:hover {
+  border-color: #cfd9d3;
+}
+
+.ml-subj.is-on {
+  background: var(--ml-deep);
+  border-color: var(--ml-deep);
+}
+
+.ml-subj.is-on span {
+  color: #fff;
+  font-weight: 600;
+}
+
+.ml-subj.is-on em {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+/* 状态筛选 */
+.ml-filters {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.ml-f {
+  height: 40px;
+  padding: 0 17px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #e4ded1;
+  font-family: inherit;
+  font-size: 14px;
+  color: #4a5a55;
+  cursor: pointer;
+}
+
+.ml-f.is-on {
+  background: #e9f1ec;
+  border-color: #cfe0d6;
+  color: #1d514a;
+  font-weight: 600;
+}
+
+.ml-f-right {
+  margin-left: auto;
+  position: relative;
+  height: 40px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #e4ded1;
+  display: flex;
+  align-items: center;
+  padding: 0 14px 0 16px;
+  gap: 7px;
+}
+
+/* 搜索框：和知识点下拉并排，不抢主按钮的位置 */
+.ml-f-search {
+  margin-left: auto;
+  padding: 0 10px 0 14px;
+  gap: 4px;
+}
+
+.ml-f-search + .ml-f-right {
+  margin-left: 10px;
+}
+
+.ml-search-input {
+  width: 190px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: var(--ml-ink);
+}
+
+.ml-search-input::placeholder {
+  color: #b3ada0;
+}
+
+.ml-search-clear {
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+  background: #eee9df;
+  color: #8a8378;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ml-search-clear:hover {
+  background: #e2dccf;
+  color: #5f5a51;
+}
+
+.ml-knowledge-select {
+  appearance: none;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  color: #4a5a55;
+  padding-right: 4px;
+  cursor: pointer;
+  outline: none;
+  max-width: 180px;
+}
+
+/* 卡片网格 */
+.ml-grid {
+  margin-top: 16px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-content: flex-start;
+  padding-bottom: 6px;
+}
+
+.ml-grid::-webkit-scrollbar {
+  width: 8px;
+}
+
+.ml-grid::-webkit-scrollbar-thumb {
+  background: #ded9cd;
+  border-radius: 4px;
+}
+
+.ml-card {
+  width: calc(33.333% - 10px);
+  min-width: 280px;
+  /* 比原来高一点：脚部多了一个「标为已学会」按钮 */
+  height: 190px;
+  background: #fff;
+  border: 1px solid var(--ml-line);
+  border-radius: 19px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  cursor: pointer;
+  transition: border-color 0.12s ease, box-shadow 0.14s ease;
+}
+
+.ml-card:hover {
+  border-color: #d5cfc2;
+  box-shadow: 0 4px 16px rgba(30, 40, 35, 0.06);
+}
+
+.ml-card.is-picked {
+  border: 2px solid var(--ml-deep);
+  background: #fcfefc;
+  padding: 15px 17px;
+}
+
+.ml-c-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding-right: 30px;
+}
+
+.ml-c-tag {
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: #f1efe8;
+  color: #6f7c78;
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ml-c-tag.is-blue {
+  background: #e8f0f7;
+  color: #31668c;
+}
+
+.ml-c-tag.is-ok {
+  background: #e6f2ec;
+  color: #2e7d5b;
+}
+
+/* 打印过的题在卡片上留个印子 */
+.ml-c-tag.is-print {
+  background: #eef2f7;
+  color: #5f7d94;
+}
+
+.ml-c-tag.is-warm {
+  background: #fbf0e2;
+  color: #b06e22;
+}
+
+.ml-pick {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #d8d3c6;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.ml-pick:hover {
+  border-color: var(--ml-deep);
+}
+
+.ml-pick.is-on {
+  background: var(--ml-deep);
+  border-color: var(--ml-deep);
+}
+
+.ml-c-stem {
+  flex: 1;
+  min-height: 0;
+  margin-top: 12px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: #22302c;
+  font-weight: 500;
+  /* 题干里的小题是分行的，别压成一段 */
+  white-space: pre-wrap;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+}
+
+.ml-c-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ml-c-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* 手动标记已学会 */
+.ml-master {
+  margin-left: auto;
+  padding: 3px 9px;
+  border-radius: 7px;
+  border: 1px solid #e0dbd0;
+  background: #fff;
+  font-family: inherit;
+  font-size: 11.5px;
+  color: #6f7c78;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.12s ease, color 0.12s ease, background 0.12s ease;
+}
+
+.ml-master:hover {
+  border-color: #b9d2c8;
+  color: #1d514a;
+  background: #f7fbf8;
+}
+
+.ml-master.is-on {
+  border-color: #cfe4d8;
+  background: #f1f7f3;
+  color: #2e7d5b;
+}
+
+.ml-c-dot.is-now {
+  background: #c4703f;
+}
+
+.ml-c-dot.is-ok {
+  background: #2e7d5b;
+}
+
+.ml-c-dot.is-wait {
+  background: #c9c3b6;
+}
+
+.ml-c-src {
+  font-size: 11.5px;
+  color: #a8a196;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ml-no-match {
+  flex: 1;
+  min-height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ml-faint);
+  font-size: 14px;
+}
+
+/* 底部条 */
+.ml-bar {
+  margin-top: 14px;
+  height: 66px;
+  border-radius: 19px;
+  background: #cfc9ba;
+  display: flex;
+  align-items: center;
+  padding: 0 10px 0 24px;
+  flex-shrink: 0;
+  transition: background 0.18s ease;
+}
+
+.ml-bar.is-on {
+  background: var(--ml-deep);
+}
+
+.ml-bar-text {
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.ml-bar-btn {
+  margin-left: auto;
+  height: 48px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 14px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.ml-bar-btn span {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ml-deep);
+}
+
+.ml-bar-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* 「生成解析」：次要动作，但必须看得见 ——
+   底栏勾了题是深墨绿，透明底 + 深色字会整个糊住 */
+.ml-bar-btn--ghost {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+}
+
+.ml-bar-btn--ghost span {
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 14.5px;
+}
+
+/* 还没勾题时底栏是浅色，反过来用深色 */
+.ml-bar:not(.is-on) .ml-bar-btn--ghost {
+  background: transparent;
+  border-color: rgba(22, 64, 60, 0.25);
+}
+
+.ml-bar:not(.is-on) .ml-bar-btn--ghost span {
+  color: var(--ml-deep);
+}
+
+/* 两个按钮挨着时第二个不用再 auto 顶开 */
+.ml-bar-btn--ghost + .ml-bar-btn {
+  margin-left: 10px;
+}
+
+/* ------------------------------ 空态 ------------------------------ */
+
+.ml-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  color: var(--ml-faint);
+}
+
+.ml-empty-mark {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: #f1f0ea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ml-empty-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: #2b3a36;
+  margin: 0;
+}
+
+.ml-empty-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ml-faint);
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* ------------------------------ 窄窗口 ------------------------------ */
+
+@media (max-width: 1280px) {
+  .ml-card {
+    width: calc(50% - 7px);
+  }
+}
+
+@media (max-width: 1180px) {
+  .ml-top,
+  .ml-main {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  .ml-title {
+    font-size: 30px;
+  }
+
+  .ml-card {
+    min-width: 240px;
+  }
+}
+
+/* 详情铺满内容区（不盖上面那条调试导航）—— 列表还挂在下面，回来时滚动位置不丢 */
+.ml-detail-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  background: #f5f2ea;
+}

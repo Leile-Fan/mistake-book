@@ -1,0 +1,1262 @@
+/* ============================================================
+   认知复盘（孩子端）
+   一屏一题：左边看题，右边回答「当时是什么情况」
+
+   字体分工：
+   · 题干 / 选项 / 按钮 / 标签 —— 界面字体
+   · 答案 / 解析 / 解题思路 / 考点 —— 小张笔记体（手写），一眼能和题目分开
+   ============================================================ */
+
+.rf-root {
+  --rf-ink: #16332f;
+  --rf-deep: #16403c;
+  --rf-paper: #f5f2ea;
+  --rf-line: #ebe6dc;
+  --rf-muted: #6f7c78;
+  --rf-faint: #9aa5a1;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--rf-paper);
+  font-family: "PingFang SC", "Hiragino Sans GB", sans-serif;
+  color: var(--rf-ink);
+}
+
+/* ------------------------------ 顶栏 ------------------------------ */
+
+
+
+
+
+
+/* ------------------------------ 进度行 ------------------------------ */
+
+.rf-progress {
+  padding: 0 40px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* 题目切换：点编号直接跳，当前题实心 */
+.rf-steps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rf-step {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #ded8c9;
+  background: rgba(255, 255, 255, 0.7);
+  font-family: inherit;
+  font-size: 13px;
+  color: #9aa5a1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.rf-step:hover {
+  border-color: #b9cfc3;
+  color: #1d514a;
+  background: #fff;
+}
+
+.rf-step.is-cur {
+  background: var(--rf-deep);
+  border-color: var(--rf-deep);
+  color: #fff;
+  font-weight: 600;
+}
+
+.rf-progress-total {
+  font-size: 13px;
+  color: var(--rf-faint);
+}
+
+.rf-progress-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.rf-next-lite {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid #ded8c9;
+  background: rgba(255, 255, 255, 0.7);
+  font-family: inherit;
+  font-size: 13px;
+  color: #2f6b55;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.rf-next-lite:hover:not(:disabled) {
+  background: #fff;
+  border-color: #b9cfc3;
+}
+
+.rf-next-lite:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.rf-next-lite svg {
+  width: 14px;
+  height: 14px;
+}
+
+.rf-timeleft {
+  font-size: 14px;
+  color: var(--rf-faint);
+}
+
+/* ------------------------------ 主体 ------------------------------ */
+
+.rf-main {
+  flex: 1;
+  min-height: 0;
+  padding: 0 40px 28px;
+  display: flex;
+  gap: 26px;
+}
+
+/* ------------------------------ 左：题目卡 ------------------------------ */
+
+.rf-card {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background: #fff;
+  border: 1px solid var(--rf-line);
+  border-radius: 26px;
+  padding: 32px 36px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.rf-card::-webkit-scrollbar {
+  width: 8px;
+}
+
+.rf-card::-webkit-scrollbar-thumb {
+  background: #e5e0d5;
+  border-radius: 4px;
+}
+
+.rf-qhead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rf-tag {
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: #e7efea;
+  color: #1d514a;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.rf-tag-plain {
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: #f3f0e8;
+  color: var(--rf-muted);
+  font-size: 13.5px;
+}
+
+.rf-qnum {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--rf-faint);
+  max-width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- 题干：题号 / 主题干 / 小问 三层 ---------- */
+
+.rf-stem {
+  margin-top: 20px;
+}
+
+.rf-qno {
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--rf-faint);
+}
+
+/* 题干按正式试卷排版：宋体 + Times，字号同试卷五号 */
+.rf-stem-intro {
+  font-family: var(--exam-font);
+  font-size: var(--exam-size);
+  line-height: 1.85;
+  color: #1b1b1b;
+  letter-spacing: 0.1px;
+  white-space: pre-wrap;
+}
+
+.rf-stem-sub {
+  display: flex;
+  gap: 9px;
+  margin-top: 10px;
+  font-family: var(--exam-font);
+  font-size: calc(var(--exam-size) - 0.5px);
+  line-height: 1.85;
+  color: #1b1b1b;
+}
+
+.rf-stem-subno {
+  flex-shrink: 0;
+  font-family: var(--exam-font);
+  font-size: calc(var(--exam-size) - 1px);
+  font-weight: 700;
+  color: #1d514a;
+  line-height: 1.85;
+}
+
+.rf-stem-subtext {
+  min-width: 0;
+  white-space: pre-wrap;
+}
+
+/* 填空题的下划线：比裸 ____ 更容易一眼看到 */
+.rf-blank-line {
+  display: inline-block;
+  width: 74px;
+  border-bottom: 1.6px solid #b9b2a2;
+  vertical-align: -0.1em;
+  margin: 0 3px;
+}
+
+.rf-options {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rf-option {
+  font-family: var(--exam-font);
+  font-size: calc(var(--exam-size) - 1px);
+  line-height: 1.7;
+  color: #1b1b1b;
+  padding-left: 2px;
+}
+
+/* ---------- 你当时写的：可编辑 + 逐空判定 ---------- */
+
+.rf-answer-block {
+  margin-top: 24px;
+  border-radius: 18px;
+  padding: 18px 20px;
+  background: #fbf1ee;
+  border: 1px solid #f3dcd6;
+}
+
+.rf-answer-block.is-empty {
+  background: #faf8f3;
+  border-color: #eee9dd;
+}
+
+.rf-ab-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rf-ab-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #b34a36;
+  letter-spacing: 0.2px;
+}
+
+.rf-answer-block.is-empty .rf-ab-label {
+  color: var(--rf-faint);
+}
+
+.rf-ab-score {
+  margin-left: auto;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #f3dcd6;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #b34a36;
+}
+
+.rf-ab-score.is-good {
+  background: #f4faf7;
+  border-color: #cfe4d8;
+  color: #2e7d5b;
+}
+
+.rf-ab-save {
+  font-size: 12px;
+  color: var(--rf-faint);
+  white-space: nowrap;
+}
+
+.rf-ab-save.is-ok {
+  color: #2e7d5b;
+}
+
+.rf-ab-save.is-bad {
+  color: #b34a36;
+  max-width: 42%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rf-ab-list {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rf-ab-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 26px;
+  align-items: center;
+  gap: 10px;
+}
+
+.rf-ab-no {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #b34a36;
+  text-align: right;
+}
+
+.rf-ab-input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0 13px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.62);
+  font-family: var(--hand-font);
+  font-size: calc(var(--hand-size) + 1px);
+  font-weight: var(--hand-weight);
+  color: #4a2f2a;
+  transition: border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+}
+
+.rf-ab-input::placeholder {
+  color: #c7b8b1;
+  font-family: "PingFang SC", sans-serif;
+  font-size: 13.5px;
+}
+
+.rf-ab-input:hover {
+  border-color: #f0d9d3;
+}
+
+.rf-ab-input:focus {
+  outline: none;
+  border-color: #d99a89;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(217, 154, 137, 0.16);
+}
+
+.rf-ab-input--whole {
+  height: auto;
+  min-height: 66px;
+  margin-top: 10px;
+  padding: 10px 13px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.rf-ab-foot {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #b49b92;
+}
+
+.rf-verdict {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rf-verdict.is-correct {
+  background: #e6f2ec;
+  color: #2e7d5b;
+}
+
+.rf-verdict.is-wrong {
+  background: #fbe6e1;
+  color: #b34a36;
+}
+
+.rf-verdict.is-unknown {
+  background: #f0ede4;
+  color: #9aa5a1;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rf-blank {
+  color: var(--rf-faint);
+  font-style: normal;
+}
+
+/* ---------- 标准答案区：先解析，后答案 ---------- */
+
+.rf-correct {
+  margin-top: 14px;
+  border-radius: 18px;
+  background: #f1f7f3;
+  border: 1px solid #dcede2;
+  padding: 20px 22px;
+}
+
+.rf-correct-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.rf-correct-badge {
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #dcede2;
+  color: #2e7d5b;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.rf-correct-note {
+  font-size: 12px;
+  color: #8aa79a;
+}
+
+.rf-hint-block {
+  margin-top: 14px;
+}
+
+.rf-hint-block:first-of-type {
+  margin-top: 0;
+}
+
+.rf-hint-title {
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2e7d5b;
+  letter-spacing: 0.2px;
+}
+
+.rf-hint-step {
+  display: flex;
+  gap: 10px;
+  margin-top: 9px;
+}
+
+.rf-hint-step:first-of-type {
+  margin-top: 0;
+}
+
+.rf-hint-num {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #e7efea;
+  color: #1d514a;
+  font-size: 11.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.rf-hint-step-main {
+  min-width: 0;
+}
+
+.rf-hint-text {
+  font-family: var(--hand-font);
+  font-size: var(--hand-size);
+  font-weight: var(--hand-weight);
+  line-height: 1.6;
+  color: #2a3a35;
+}
+
+.rf-hint-why {
+  margin-top: 2px;
+  font-family: var(--hand-font);
+  font-size: calc(var(--hand-size) - 2px);
+  font-weight: var(--hand-weight);
+  line-height: 1.55;
+  color: #6f7c78;
+}
+
+.rf-hint-know {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 0;
+  border-top: 1px dashed #dcede2;
+}
+
+.rf-hint-know:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.rf-hint-know-name {
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: #fff;
+  font-family: var(--hand-font);
+  font-size: calc(var(--hand-size) - 1px);
+  font-weight: var(--hand-weight);
+  color: #1d514a;
+}
+
+.rf-hint-know-note {
+  font-family: var(--hand-font);
+  font-size: calc(var(--hand-size) - 2px);
+  font-weight: var(--hand-weight);
+  line-height: 1.6;
+  color: #4a5f58;
+}
+
+.rf-hint-pre {
+  font-family: var(--hand-font);
+  font-size: calc(var(--hand-size) - 0.5px);
+  font-weight: var(--hand-weight);
+  line-height: 1.65;
+  color: #2a3a35;
+  white-space: pre-wrap;
+}
+
+.rf-hint-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rf-hint-list-item {
+  position: relative;
+  padding-left: 16px;
+  font-family: var(--hand-font);
+  font-size: calc(var(--hand-size) - 0.5px);
+  font-weight: var(--hand-weight);
+  line-height: 1.6;
+  color: #2a3a35;
+}
+
+.rf-hint-list-item::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #9cc0ac;
+}
+
+.rf-hint-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  font-size: 13.5px;
+  color: var(--rf-muted);
+}
+
+.rf-hint-error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #8a6420;
+}
+
+.rf-hint-empty {
+  font-size: 13.5px;
+  color: var(--rf-faint);
+}
+
+/* 答案门：点一下才开 */
+.rf-answer-door {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed #cfe4d8;
+}
+
+.rf-answer-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid #cfe4d8;
+  background: #fff;
+  color: #2e7d5b;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.rf-answer-toggle:hover {
+  border-color: #a9cdb8;
+  background: #fbfefc;
+}
+
+.rf-answer-toggle-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.rf-answer-toggle-sub {
+  margin-left: auto;
+  font-size: 12.5px;
+  color: var(--rf-faint);
+}
+
+.rf-answer-toggle.is-open {
+  justify-content: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 9px 16px;
+  border-style: dashed;
+  font-size: 13px;
+  color: #4f7a67;
+}
+
+.rf-correct-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #2e7d5b;
+  letter-spacing: 0.2px;
+}
+
+.rf-correct-label--gap {
+  margin-top: 16px;
+}
+
+.rf-correct-text {
+  margin-top: 8px;
+  font-family: var(--hand-font);
+  font-size: calc(var(--hand-size) + 0.5px);
+  font-weight: var(--hand-weight);
+  line-height: 1.65;
+  color: #253a33;
+  white-space: pre-wrap;
+}
+
+.rf-answer-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rf-answer-line {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.rf-answer-line-no {
+  flex-shrink: 0;
+  color: #2e7d5b;
+  font-size: calc(var(--hand-size) - 1px);
+  font-weight: var(--hand-weight);
+}
+
+.rf-answer-line-text {
+  min-width: 0;
+}
+
+/* ------------------------------ 右：问题面板 ------------------------------ */
+
+.rf-ask {
+  flex: 0 0 420px;
+  min-width: 300px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: 6px;
+  overflow-y: auto;
+}
+
+.rf-ask-title {
+  font-size: 25px;
+  font-weight: 600;
+  color: var(--rf-ink);
+  line-height: 1.32;
+  letter-spacing: -0.3px;
+}
+
+.rf-ask-sub {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--rf-muted);
+}
+
+.rf-opts {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.rf-opt {
+  min-height: 62px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid var(--rf-line);
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease, transform 0.12s ease;
+}
+
+.rf-opt:hover {
+  border-color: #cfd9d3;
+  background: #fdfefd;
+}
+
+.rf-opt:active {
+  transform: scale(0.99);
+}
+
+.rf-opt:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.rf-radio {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #d8d3c6;
+  margin-right: 16px;
+  flex-shrink: 0;
+}
+
+.rf-opt-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rf-opt-key {
+  font-size: 17px;
+  color: #2b3a36;
+}
+
+.rf-opt-hint {
+  font-size: 13px;
+  color: var(--rf-faint);
+}
+
+/* 想搞懂 */
+.rf-deep {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 18px;
+  border: 1px dashed #d5cfc0;
+  border-radius: 18px;
+  background: #fff;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-family: inherit;
+  text-align: left;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.rf-deep.is-on {
+  border-style: solid;
+  border-color: #16403c;
+  background: #fcfefc;
+}
+
+.rf-deep .rf-deep-star {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #fbf3dc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rf-deep .rf-deep-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.rf-deep-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--rf-ink);
+}
+
+.rf-deep-sub {
+  font-size: 12.5px;
+  color: var(--rf-faint);
+}
+
+.rf-deep-check {
+  margin-left: auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #d8d3c6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.14s ease;
+}
+
+.rf-deep.is-on .rf-deep-check {
+  background: #16403c;
+  border-color: #16403c;
+}
+
+.rf-blocking-foot {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.rf-skip {
+  border: none;
+  background: transparent;
+  color: var(--rf-faint);
+  font-family: inherit;
+  font-size: 13.5px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.rf-skip:hover {
+  color: #1d514a;
+  text-decoration: underline;
+}
+
+.rf-auto-hint {
+  margin-top: 16px;
+  font-size: 12.5px;
+  color: var(--rf-faint);
+  text-align: center;
+}
+
+.rf-error {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #b34a36;
+  text-align: center;
+}
+
+/* 懂了之后 */
+.rf-understand-flow {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rf-flow-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid var(--rf-line);
+  border-radius: 14px;
+  padding: 13px 16px;
+}
+
+.rf-flow-label {
+  font-size: 12.5px;
+  color: var(--rf-faint);
+  flex-shrink: 0;
+}
+
+.rf-flow-val {
+  font-size: 15px;
+  color: var(--rf-ink);
+  font-weight: 500;
+}
+
+/* 现场生成的解析 */
+.rf-explain {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid var(--rf-line);
+  flex-shrink: 0;
+}
+
+.rf-explain-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #2e7d5b;
+  letter-spacing: 0.3px;
+}
+
+.rf-explain-step {
+  display: flex;
+  gap: 11px;
+}
+
+.rf-explain-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #e7efea;
+  color: #1d514a;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rf-explain-step-main {
+  min-width: 0;
+}
+
+.rf-explain-text {
+  font-family: var(--hand-font);
+  font-size: calc(var(--hand-size) - 0.5px);
+  font-weight: var(--hand-weight);
+  line-height: 1.6;
+  color: #22302c;
+}
+
+.rf-explain-why {
+  margin-top: 3px;
+  font-family: var(--hand-font);
+  font-size: calc(var(--hand-size) - 2px);
+  font-weight: var(--hand-weight);
+  line-height: 1.55;
+  color: var(--rf-muted);
+}
+
+.rf-explain-insight {
+  margin-top: 4px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: #f1f7f3;
+  font-family: var(--hand-font);
+  font-size: calc(var(--hand-size) - 1px);
+  font-weight: var(--hand-weight);
+  line-height: 1.65;
+  color: #253a33;
+}
+
+.rf-explain-insight-label {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #dcede2;
+  color: #2e7d5b;
+  font-family: "PingFang SC", sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.rf-explain-fork {
+  font-family: var(--hand-font);
+  font-size: calc(var(--hand-size) - 2px);
+  font-weight: var(--hand-weight);
+  line-height: 1.55;
+  color: #8a6420;
+}
+
+.rf-explain-loading {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px dashed var(--rf-line);
+  font-size: 13.5px;
+  color: var(--rf-muted);
+  flex-shrink: 0;
+}
+
+.rf-explain-spin {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid #e2ece8;
+  border-top-color: #2e7d5b;
+  animation: rf-turn 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes rf-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.rf-explain-error {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #fbf9f2;
+  border: 1px solid #eee5cf;
+  font-size: 13.5px;
+  color: #8a6420;
+  line-height: 1.7;
+  flex-shrink: 0;
+}
+
+.rf-explain-error-sub {
+  font-size: 12.5px;
+  color: var(--rf-faint);
+}
+
+.rf-explain-retry {
+  margin-top: 8px;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid #d8cfb6;
+  border-radius: 9px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 12.5px;
+  color: #8a6420;
+  cursor: pointer;
+}
+
+.rf-next-btn {
+  margin-top: 16px;
+  flex-shrink: 0;
+  height: 60px;
+  border: none;
+  border-radius: 18px;
+  background: var(--rf-deep);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rf-next-btn:hover {
+  background: #1d514a;
+}
+
+/* ------------------------------ 收尾页 ------------------------------ */
+
+.rf-done {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 40px 60px;
+}
+
+.rf-done-mark {
+  width: 76px;
+  height: 76px;
+  border-radius: 24px;
+  background: #e6f2ec;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rf-done-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--rf-ink);
+  letter-spacing: -0.3px;
+}
+
+.rf-done-sub {
+  font-size: 15px;
+  color: var(--rf-muted);
+  line-height: 1.8;
+  text-align: center;
+}
+
+.rf-done-list {
+  margin-top: 6px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.rf-done-chip {
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--rf-line);
+  font-size: 13px;
+  color: var(--rf-muted);
+}
+
+.rf-done-btn {
+  margin-top: 12px;
+  height: 54px;
+  padding: 0 42px;
+  border: none;
+  border-radius: 17px;
+  background: var(--rf-deep);
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rf-done-btn:hover {
+  background: #1d514a;
+}
+
+/* ------------------------------ 窄窗口 ------------------------------ */
+
+@media (max-width: 1180px) {
+  .rf-top,
+  .rf-progress {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  .rf-main {
+    padding: 0 30px 20px;
+    gap: 18px;
+  }
+
+  .rf-card {
+    padding: 24px 26px;
+  }
+
+  .rf-ask {
+    flex-basis: 340px;
+    min-width: 270px;
+  }
+
+  .rf-ask-title {
+    font-size: 22px;
+  }
+}
+
+/* 再窄就把右边压到刚好放得下选项 */
+@media (max-width: 900px) {
+  .rf-main {
+    gap: 14px;
+  }
+
+  .rf-ask {
+    flex-basis: 288px;
+    min-width: 240px;
+  }
+
+  .rf-ask-title {
+    font-size: 20px;
+  }
+
+  .rf-opt {
+    padding: 10px 14px;
+  }
+
+  .rf-opt-key {
+    font-size: 15.5px;
+  }
+
+  .rf-opt-hint {
+    font-size: 12px;
+  }
+}
+
+/* 解析旁边顺手存下的知识卡 */
+.rf-explain-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 10px 13px;
+  border-radius: 11px;
+  background: #eef4f9;
+  border: 1px solid #dbe7f1;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #31668c;
+}
+
+.rf-explain-card b {
+  font-weight: 600;
+  color: #1f4a6b;
+}

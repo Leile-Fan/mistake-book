@@ -1,0 +1,545 @@
+/* ============================================================
+   孩子端首页 · Bento Box（便当盒）布局
+   浅色 = 柔和马卡龙 / 深色 = 毛玻璃幻彩
+   配色全部走 theme.css 的 --th-* 变量
+   ============================================================ */
+
+.ch-root {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  padding: 0 0 32px;
+  background: var(--th-bg);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  color: var(--th-text);
+  transition: background 0.5s ease;
+}
+
+.ch-main {
+  flex: 1;
+  min-height: 0;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  overflow-y: auto;
+}
+
+/* ------------------------------ Hero：交一道错题 ------------------------------ */
+
+.ch-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--th-hero-bg);
+  color: var(--th-hero-text);
+  padding: 24px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  transition: var(--th-smooth);
+}
+
+/* hero 也是一张卡：撑满格子，可以拖 */
+.ch-slot--hero > .ch-hero {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.ch-slot--hero.is-dragging > .ch-hero {
+  cursor: grabbing;
+  transform: scale(1.008);
+  box-shadow: 0 20px 44px rgba(20, 35, 28, 0.18);
+}
+
+/* 右上角那颗有机圆斑 —— 让浅色 hero 不至于是块死板色块 */
+.ch-hero::after {
+  content: '';
+  position: absolute;
+  right: -60px;
+  top: -70px;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background: var(--th-hero-splash);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+:root[data-theme='dark'] .ch-hero {
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--th-card-border);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2);
+}
+
+.ch-hero-left {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+.ch-hero-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.ch-hero-desc {
+  margin: 11px 0 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--th-hero-sub);
+}
+
+.ch-hero-acts {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 1;
+}
+
+/* 拍下来 —— 胶囊主按钮 */
+.ch-shoot {
+  height: 60px;
+  padding: 0 30px;
+  border: none;
+  border-radius: 99px;
+  background: var(--th-btn-main);
+  color: var(--th-btn-main-text);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(44, 62, 53, 0.2);
+  transition: var(--th-bounce);
+}
+
+.ch-shoot:hover {
+  transform: scale(1.05) translateY(-2px);
+}
+
+/* 说 / 打 / 导入 —— 圆角方按钮 */
+.ch-mini {
+  width: 66px;
+  height: 60px;
+  border: none;
+  border-radius: 20px;
+  background: var(--th-icon-btn);
+  color: var(--th-hero-text);
+  font-family: inherit;
+  font-size: 11.5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: var(--th-bounce);
+}
+
+.ch-mini:hover {
+  transform: translateY(-4px) scale(1.05);
+}
+
+/* ------------------------------ Bento 网格 ------------------------------ */
+
+/* ------------------------------ 可拖拽画布 ------------------------------ */
+/*
+ * 12 列网格，行高 74 + 间距 16 —— 这两个数改了要同步 JS 里的 ROW_H / GAP。
+ * 窗口变宽变窄，列宽自动跟着算，卡片不会跑到格子外面。
+ */
+
+.ch-canvas {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: 80px;
+  gap: 16px;
+  align-content: start;
+  overflow-y: auto;
+  padding-bottom: 2px;
+}
+
+/* 每张卡的落位容器：负责在网格里占格子，卡片自己撑满它 */
+.ch-slot {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  touch-action: none;
+}
+
+.ch-slot > .ch-tile {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.ch-slot.is-dragging {
+  z-index: 5;
+}
+
+.ch-slot.is-dragging > .ch-tile {
+  cursor: grabbing;
+  transform: scale(1.015);
+  box-shadow: 0 20px 44px rgba(20, 35, 28, 0.18);
+}
+
+/* 右下角改大小的把手：平时藏着，鼠标上来才露 */
+.ch-resize {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 8px;
+  cursor: nwse-resize;
+  opacity: 0;
+  transition: opacity 0.15s ease, background 0.15s ease;
+  z-index: 3;
+}
+
+.ch-resize::before {
+  content: '';
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  border-radius: 0 0 3px 0;
+  opacity: 0.38;
+  color: var(--th-text-sub);
+}
+
+.ch-slot:hover .ch-resize {
+  opacity: 1;
+}
+
+.ch-resize:hover {
+  background: rgba(120, 130, 125, 0.12);
+}
+
+/* 「恢复默认布局」—— 只在动过之后出现 */
+.ch-reset-layout {
+  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 99px;
+  border: 1px solid var(--th-pill-border);
+  background: var(--th-pill);
+  color: var(--th-text-sub);
+  font-family: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  box-shadow: var(--th-pill-shadow);
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.ch-reset-layout:hover {
+  color: var(--th-text);
+}
+
+/* 宽卡的大数字 */
+.ch-tile--wide .ch-tile-value {
+  font-size: 36px;
+}
+
+.ch-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 30px;
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  background: var(--tile-bg, var(--th-card));
+  border: 1px solid var(--th-card-border);
+  box-shadow: var(--th-card-shadow);
+  transition: var(--th-bounce);
+}
+
+.ch-tile:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+
+/* 六张卡各自的马卡龙底色（浅色主题） */
+.ch-tile--review {
+  --tile-bg: #fff4e6;
+  --tile-icon: #f57c00;
+}
+
+.ch-tile--think {
+  --tile-bg: #e3f0ff;
+  --tile-icon: #1976d2;
+}
+
+.ch-tile--inbox {
+  --tile-bg: #fce4ec;
+  --tile-icon: #c2185b;
+}
+
+.ch-tile--book {
+  --tile-bg: #e8f5e9;
+  --tile-icon: #388e3c;
+}
+
+.ch-tile--print {
+  --tile-bg: #f3e5f5;
+  --tile-icon: #7b1fa2;
+}
+
+.ch-tile--ask {
+  --tile-bg: #fffde7;
+  --tile-icon: #f9a825;
+}
+
+/* 图标：正圆，深色彩底 + 白图标 */
+.ch-tile-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--tile-icon, #4a6b62);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: var(--th-smooth);
+}
+
+.ch-tile:hover .ch-tile-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.ch-tile-badge {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 99px;
+  background: var(--th-badge);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--th-badge-shadow);
+}
+
+.ch-tile-title {
+  margin-top: 9px;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--th-text-sub);
+}
+
+/* 主数字和科目明细并排，省一行高度 */
+.ch-tile-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 3px;
+}
+
+.ch-tile-value {
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+  color: var(--th-text);
+}
+
+.ch-tile--wide .ch-tile-value {
+  font-size: 36px;
+}
+
+.ch-tile-sub {
+  margin-top: 6px;
+  padding-right: 28px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--th-text-sub);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ch-tile-arrow {
+  position: absolute;
+  right: 58px;
+  bottom: 22px;
+  color: var(--th-text-faint);
+  display: flex;
+  transition: var(--th-smooth);
+}
+
+.ch-tile:hover .ch-tile-arrow {
+  color: var(--th-text);
+  transform: translateX(3px);
+}
+
+/* ------------------------------ 深色：毛玻璃 + 3D ------------------------------ */
+
+:root[data-theme='dark'] .ch-tile {
+  background: var(--th-card);
+  backdrop-filter: blur(24px);
+  border-radius: 28px;
+  border: 1px solid var(--th-card-border);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.2);
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+:root[data-theme='dark'] .ch-tile:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-8px) scale(1.02) rotateX(2deg) rotateY(-2deg);
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.3),
+    0 0 40px rgba(59, 130, 246, 0.1) inset;
+}
+
+:root[data-theme='dark'] .ch-tile-icon {
+  background: rgba(255, 255, 255, 0.1);
+  color: #60a5fa;
+  box-shadow: 0 0 20px rgba(96, 165, 250, 0.2);
+}
+
+:root[data-theme='dark'] .ch-tile-value {
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.2);
+}
+
+:root[data-theme='dark'] .ch-tile-title,
+:root[data-theme='dark'] .ch-tile-sub {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ------------------------------ 窄窗口 ------------------------------ */
+
+@media (max-width: 1180px) {
+  .ch-main {
+    padding: 0 28px;
+  }
+
+  .ch-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 30px 28px;
+  }
+
+  .ch-hero-acts {
+    flex-wrap: wrap;
+  }
+}
+
+/*
+ * 窄窗口下网格会挤成豆腐块 —— 直接退回单列堆叠。
+ * 手动调好的布局不动，窗口拉宽回来还在。
+ */
+@media (max-width: 900px) {
+  .ch-canvas {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ch-slot {
+    grid-column: auto !important;
+    grid-row: auto !important;
+    height: 158px;
+    flex-shrink: 0;
+  }
+
+  .ch-slot--hero {
+    height: auto;
+    min-height: 158px;
+  }
+
+  .ch-resize {
+    display: none;
+  }
+}
+
+/* ------------------------------ 科目明细行 ------------------------------ */
+/*
+ * 今日复习 / 我的错题本 / 认知复盘 这三张卡按学科拆开：
+ * 科名 + 题数 + 「已 / 未」。放在主数字右边，不额外占竖向空间。
+ */
+
+.ch-subjects {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 12px;
+}
+
+.ch-subj {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--th-text-sub);
+}
+
+.ch-subj-name {
+  opacity: 0.85;
+}
+
+.ch-subj-num {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--th-text);
+  letter-spacing: -0.2px;
+}
+
+/* 两颗小胶囊：已做 / 未做 各带一个数 */
+.ch-chip {
+  font-size: 11px;
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: rgba(120, 130, 125, 0.13);
+  color: var(--th-text-sub);
+  white-space: nowrap;
+}
+
+.ch-chip.is-done {
+  background: rgba(46, 125, 91, 0.14);
+  color: #2e7d5b;
+}
+
+:root[data-theme='dark'] .ch-chip {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme='dark'] .ch-chip.is-done {
+  background: rgba(74, 222, 128, 0.16);
+  color: #86efac;
+}

@@ -1,0 +1,355 @@
+/* ============================================================
+   学习改进计划 —— 家长端
+   一条一条的措施清单，到日子回看
+   ============================================================ */
+
+.ip-root {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--pw-paper);
+}
+
+.ip-error {
+  margin: 0 40px 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fbf1ee;
+  color: var(--pw-bad);
+  font-size: 13px;
+}
+
+.ip-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 40px 30px;
+}
+
+/* ------------------------------ 分组 ------------------------------ */
+
+.ip-group {
+  margin-bottom: 26px;
+  /* 一行别拉太长，眼睛跟不回来 */
+  max-width: 920px;
+}
+
+.ip-group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin-bottom: 11px;
+}
+
+.ip-group-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--pw-ink);
+}
+
+.ip-group-title.is-已完成 {
+  color: var(--pw-ok);
+}
+
+.ip-group-title.is-已放弃 {
+  color: var(--pw-faint);
+}
+
+.ip-group-count {
+  font-size: 12px;
+  color: var(--pw-faint);
+}
+
+.ip-group-hint {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--pw-faint);
+}
+
+/* ------------------------------ 卡片 ------------------------------ */
+
+.ip-card {
+  background: #fff;
+  border: 1px solid var(--pw-line);
+  border-radius: 16px;
+  padding: 17px 20px;
+  margin-bottom: 11px;
+}
+
+.ip-card.is-已完成 {
+  opacity: 0.78;
+}
+
+.ip-card.is-已放弃 {
+  opacity: 0.62;
+}
+
+.ip-card-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.ip-topic {
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--pw-ink);
+}
+
+.ip-tag {
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: #eef3f0;
+  color: #2b5a4f;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.ip-due {
+  font-size: 12px;
+  color: var(--pw-faint);
+}
+
+.ip-due.is-late {
+  color: var(--pw-bad);
+  font-weight: 500;
+}
+
+.ip-acts {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ip-mini {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid #e0dacc;
+  background: #fff;
+  font-family: inherit;
+  font-size: 12.5px;
+  color: #4a5a55;
+  cursor: pointer;
+}
+
+.ip-mini:hover:not(:disabled) {
+  border-color: var(--pw-deep);
+  color: var(--pw-deep);
+}
+
+.ip-mini.is-ok {
+  background: #f1f7f3;
+  border-color: #d5e8dc;
+  color: var(--pw-ok);
+}
+
+.ip-mini:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.ip-del {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--pw-faint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ip-del:hover:not(:disabled) {
+  background: #fbf1ee;
+  color: var(--pw-bad);
+}
+
+/* 措施正文 */
+.ip-action {
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: #3a4a46;
+  white-space: pre-wrap;
+}
+
+/* 进展记录 */
+.ip-log {
+  margin: 12px 0 0;
+  padding: 11px 14px;
+  border-radius: 11px;
+  background: #f8f6ef;
+  font-family: inherit;
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: var(--pw-muted);
+  white-space: pre-wrap;
+}
+
+.ip-addlog {
+  margin-top: 11px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px dashed #ded8ca;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12.5px;
+  color: var(--pw-muted);
+  cursor: pointer;
+}
+
+.ip-addlog:hover {
+  border-color: var(--pw-deep);
+  color: var(--pw-deep);
+}
+
+.ip-loginput {
+  margin-top: 11px;
+  display: flex;
+  gap: 8px;
+}
+
+/* ------------------------------ 新建表单 ------------------------------ */
+
+.ip-form {
+  margin: 0 40px 18px;
+  max-width: 920px;
+  padding: 20px 22px;
+  background: #fff;
+  border: 1px solid var(--pw-line);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.ip-form-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--pw-ink);
+}
+
+.ip-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ip-field-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--pw-muted);
+}
+
+.ip-form-row {
+  display: flex;
+  gap: 14px;
+}
+
+.ip-field--subj {
+  width: 130px;
+}
+
+.ip-field--due {
+  width: 190px;
+}
+
+.ip-input {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #e2dccf;
+  background: #fdfcfa;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--pw-ink);
+  outline: none;
+  min-width: 0;
+}
+
+.ip-input:focus {
+  border-color: var(--pw-deep);
+  background: #fff;
+}
+
+.ip-textarea {
+  height: auto;
+  padding: 10px 12px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.ip-form-acts {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 2px;
+}
+
+/* ------------------------------ 空态 ------------------------------ */
+
+.ip-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 60px 30px;
+}
+
+.ip-empty-mark {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: #f1f0ea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ip-empty-title {
+  margin: 16px 0 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--pw-ink);
+}
+
+.ip-empty-sub {
+  margin: 9px 0 0;
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--pw-faint);
+}
+
+.ip-empty-btn {
+  margin-top: 20px;
+  height: 42px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 12px;
+  background: var(--pw-deep);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ip-loading {
+  padding: 40px;
+  text-align: center;
+  color: var(--pw-faint);
+  font-size: 13px;
+}
+
+.ip-loginput .ip-input {
+  flex: 1;
+}

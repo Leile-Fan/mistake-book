@@ -1,0 +1,244 @@
+/* ============================================================
+   全屏看图（拍完检查 / 识别核对 / 错题详情都可能用到）
+   ============================================================ */
+
+.pl-root {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #111c19;
+  display: flex;
+  flex-direction: column;
+  font-family: "PingFang SC", "Hiragino Sans GB", sans-serif;
+  animation: pl-in 0.16s ease;
+}
+
+@keyframes pl-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 顶部 */
+.pl-top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 120px;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(to bottom, rgba(17, 28, 25, 0.96) 40%, rgba(17, 28, 25, 0));
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pl-top > * {
+  pointer-events: auto;
+}
+
+.pl-caption {
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
+}
+
+.pl-tip {
+  margin-left: 14px;
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.pl-close {
+  margin-left: auto;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.pl-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* 画布 */
+.pl-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  touch-action: none;
+  cursor: default;
+  /* 上下让出顶部标题条和底部工具条的位置，图完整可见 */
+  padding: 96px 24px 130px;
+}
+
+.pl-stage.is-zoomed {
+  cursor: grab;
+}
+
+.pl-stage.is-dragging {
+  cursor: grabbing;
+}
+
+/* 图和编辑层装一层，缩放平移都作用在这一层上 */
+.pl-frame {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  line-height: 0;
+  transform-origin: center center;
+  will-change: transform;
+  transition: transform 0.06s linear;
+}
+
+.pl-stage.is-dragging .pl-frame {
+  transition: none;
+}
+
+.pl-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  user-select: none;
+  -webkit-user-drag: none;
+  border-radius: 4px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* 工具栏里的编辑按钮 */
+.pl-tool-hint {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+.pl-tbtn-text.is-on {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.pl-tbtn-text--primary {
+  background: #2e7d5b;
+  color: #fff;
+}
+
+.pl-tbtn-text--primary:hover:not(:disabled) {
+  background: #36936a;
+}
+
+/* 底部工具条 */
+.pl-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  padding-bottom: 30px;
+  background: linear-gradient(to top, rgba(17, 28, 25, 0.92) 45%, rgba(17, 28, 25, 0));
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pl-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 54px;
+  padding: 0 10px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  pointer-events: auto;
+}
+
+.pl-tbtn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.pl-tbtn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.pl-tbtn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.pl-zoom {
+  min-width: 62px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.pl-sep {
+  width: 1px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.16);
+  margin: 0 6px;
+}
+
+.pl-tbtn-text {
+  height: 36px;
+  padding: 0 13px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.pl-tbtn-text:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.pl-hint {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.42);
+  letter-spacing: 0.3px;
+  pointer-events: none;
+}
+
+.pl-hint b {
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 500;
+}

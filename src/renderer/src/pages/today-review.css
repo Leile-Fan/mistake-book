@@ -1,0 +1,617 @@
+/* ============================================================
+   今日复习（孩子端）
+   左边一张白纸只有题目，右边计时 + 对答案
+   ============================================================ */
+
+.tr-root {
+  --tr-ink: #16332f;
+  --tr-deep: #16403c;
+  --tr-paper: #f5f2ea;
+  --tr-line: #ebe6dc;
+  --tr-muted: #6f7c78;
+  --tr-faint: #9aa5a1;
+
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--tr-paper);
+  font-family: "PingFang SC", "Hiragino Sans GB", sans-serif;
+  color: var(--tr-ink);
+}
+
+/* ------------------------------ 顶栏 ------------------------------ */
+
+
+
+
+
+
+/* ------------------------------ 主体 ------------------------------ */
+
+.tr-main {
+  flex: 1;
+  min-height: 0;
+  padding: 4px 40px 24px;
+  display: flex;
+  gap: 26px;
+}
+
+/* ------------------------------ 左：白纸 ------------------------------ */
+
+.tr-paper {
+  flex: 1.5;
+  min-width: 0;
+  min-height: 0;
+  background: #fff;
+  border: 1px solid var(--tr-line);
+  border-radius: 26px;
+  padding: 34px 40px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.tr-paper::-webkit-scrollbar {
+  width: 8px;
+}
+
+.tr-paper::-webkit-scrollbar-thumb {
+  background: #e5e0d5;
+  border-radius: 4px;
+}
+
+.tr-paper-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tr-paper-label {
+  font-size: 14px;
+  color: var(--tr-muted);
+}
+
+.tr-round {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: #f3f0e8;
+}
+
+.tr-round span {
+  font-size: 12.5px;
+  color: #8a8378;
+}
+
+.tr-stem {
+  margin-top: 26px;
+  font-size: 24px;
+  line-height: 1.8;
+  color: #22302c;
+  letter-spacing: 0.2px;
+}
+
+.tr-options {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tr-option {
+  font-size: 19px;
+  line-height: 1.6;
+  color: #2b3a36;
+  padding-left: 4px;
+}
+
+.tr-no-answer {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--tr-faint);
+}
+
+.tr-write-area {
+  flex: 1;
+  min-height: 200px;
+  margin-top: 26px;
+  border: 2px dashed #d9d3c5;
+  border-radius: 18px;
+  background: #fcfbf8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.tr-write-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 17px;
+  background: #f3f0e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tr-write-title {
+  margin-top: 16px;
+  font-size: 18px;
+  color: #4a5a55;
+  font-weight: 500;
+}
+
+.tr-write-sub {
+  margin-top: 7px;
+  font-size: 14px;
+  color: var(--tr-faint);
+}
+
+/* 翻出来的答案 */
+.tr-checked {
+  margin-top: 24px;
+  border-radius: 18px;
+  background: #f1f7f3;
+  border: 1px solid #dcede2;
+  padding: 22px 24px;
+}
+
+.tr-checked-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #2e7d5b;
+  letter-spacing: 0.2px;
+}
+
+.tr-checked-label--gap {
+  margin-top: 18px;
+}
+
+.tr-checked-answer {
+  margin-top: 8px;
+  font-family: var(--hand-font);
+  font-size: calc(var(--hand-size) + 1px);
+  font-weight: var(--hand-weight);
+  line-height: 1.85;
+  color: #253a33;
+  white-space: pre-wrap;
+}
+
+.tr-blank {
+  color: var(--tr-faint);
+}
+
+/* ------------------------------ 右：控制 ------------------------------ */
+
+.tr-side {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+.tr-timer {
+  background: #fff;
+  border: 1px solid var(--tr-line);
+  border-radius: 22px;
+  padding: 22px 26px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.tr-timer-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: #e7efea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tr-timer-num {
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--tr-ink);
+  letter-spacing: 1px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.tr-timer-label {
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--tr-faint);
+}
+
+.tr-check-btn {
+  height: 70px;
+  border: none;
+  border-radius: 20px;
+  background: var(--tr-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  font-family: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tr-check-btn span {
+  font-size: 19px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.tr-check-btn:hover {
+  background: #1d514a;
+}
+
+.tr-skip-btn {
+  height: 56px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid #e0dacc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--tr-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tr-skip-btn:hover {
+  background: #fdfcf9;
+}
+
+/* 判定 */
+.tr-judge-hint {
+  font-size: 14px;
+  color: var(--tr-muted);
+  text-align: center;
+  padding: 2px 0;
+}
+
+.tr-judge {
+  height: 64px;
+  border: none;
+  border-radius: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tr-judge:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.tr-judge--ok {
+  background: #e6f2ec;
+  color: #1d514a;
+  border: 2px solid #c8e0d2;
+}
+
+.tr-judge--ok:hover:not(:disabled) {
+  background: #d9ece1;
+}
+
+.tr-judge--bad {
+  background: #fbf1ee;
+  color: #b34a36;
+  border: 2px solid #f0d5cd;
+}
+
+.tr-judge--bad:hover:not(:disabled) {
+  background: #f8e6e0;
+}
+
+.tr-error {
+  font-size: 13px;
+  color: #b34a36;
+  text-align: center;
+}
+
+.tr-note {
+  background: #f0f5f1;
+  border-radius: 18px;
+  padding: 18px 20px;
+  display: flex;
+  gap: 11px;
+  flex-shrink: 0;
+}
+
+.tr-note-text {
+  font-size: 13px;
+  color: #4a5a55;
+  line-height: 1.65;
+}
+
+/* 队列 */
+.tr-queue {
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+.tr-queue-head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.tr-queue-title {
+  font-size: 13px;
+  color: var(--tr-faint);
+}
+
+.tr-queue-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tr-qchip {
+  flex: 1;
+  min-width: 54px;
+  height: 52px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--tr-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13.5px;
+  color: #8a8378;
+}
+
+.tr-qchip.is-cur {
+  background: var(--tr-deep);
+  border-color: var(--tr-deep);
+  color: #fff;
+  font-weight: 600;
+}
+
+.tr-qchip.is-done {
+  background: #e6f2ec;
+  border-color: #dcede2;
+  color: #2e7d5b;
+}
+
+/* ------------------------------ 收尾页 ------------------------------ */
+
+.tr-done {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 40px 60px;
+}
+
+.tr-done-mark {
+  width: 76px;
+  height: 76px;
+  border-radius: 24px;
+  background: #e6f2ec;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tr-done-mark.is-warm {
+  background: #fbf0e2;
+}
+
+.tr-done-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--tr-ink);
+  letter-spacing: -0.3px;
+}
+
+.tr-done-sub {
+  font-size: 15px;
+  color: var(--tr-muted);
+  line-height: 1.85;
+  text-align: center;
+}
+
+.tr-done-stats {
+  margin-top: 4px;
+  display: flex;
+  gap: 9px;
+}
+
+.tr-stat {
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--tr-line);
+  font-size: 13.5px;
+  color: var(--tr-muted);
+}
+
+.tr-stat.is-ok {
+  background: #e6f2ec;
+  border-color: #dcede2;
+  color: #2e7d5b;
+  font-weight: 600;
+}
+
+.tr-stat.is-bad {
+  background: #fbf1ee;
+  border-color: #f3dcd6;
+  color: #b34a36;
+  font-weight: 600;
+}
+
+.tr-done-btn {
+  margin-top: 12px;
+  height: 54px;
+  padding: 0 42px;
+  border: none;
+  border-radius: 17px;
+  background: var(--tr-deep);
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tr-done-btn:hover {
+  background: #1d514a;
+}
+
+/* ------------------------------ 窄窗口 ------------------------------ */
+
+@media (max-width: 1180px) {
+  .tr-top {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  .tr-main {
+    padding: 0 30px 20px;
+    gap: 18px;
+  }
+
+  .tr-paper {
+    padding: 26px 28px;
+  }
+
+  .tr-stem {
+    font-size: 21px;
+  }
+
+  .tr-check-btn span {
+    font-size: 17px;
+  }
+}
+
+/* ------------------------------ 定下次什么时候 ------------------------------ */
+
+.tr-sched {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 6px 0 2px;
+}
+
+.tr-sched-mark {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tr-sched-mark.is-ok {
+  background: #e6f2ec;
+  color: #2e7d5b;
+}
+
+.tr-sched-mark.is-bad {
+  background: #fbf1ee;
+  color: #b34a36;
+}
+
+.tr-sched-title {
+  margin-top: 11px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--tr-ink, #16332f);
+}
+
+.tr-sched-sub {
+  margin: 7px 0 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--tr-muted, #6f7c78);
+}
+
+.tr-sched-main {
+  margin-top: 18px;
+  width: 100%;
+  height: 58px;
+  border: none;
+  border-radius: 17px;
+  background: var(--tr-deep, #16403c);
+  color: #fff;
+  font-family: inherit;
+  font-size: 16.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tr-sched-main:hover:not(:disabled) {
+  background: #1d514a;
+}
+
+.tr-sched-main:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.tr-sched-or {
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--tr-faint, #9aa5a1);
+}
+
+.tr-sched-row {
+  margin-top: 9px;
+  width: 100%;
+  display: flex;
+  gap: 9px;
+}
+
+.tr-sched-row button {
+  flex: 1;
+  height: 46px;
+  border-radius: 14px;
+  border: 1px solid #e0dbd0;
+  background: #fff;
+  font-family: inherit;
+  font-size: 14.5px;
+  color: #4a5a55;
+  cursor: pointer;
+}
+
+.tr-sched-row button:hover:not(:disabled) {
+  border-color: var(--tr-deep, #16403c);
+  color: var(--tr-deep, #16403c);
+}
+
+.tr-sched-row button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

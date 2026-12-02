@@ -1,0 +1,347 @@
+/* ============================================================
+   家长工作台 · 共用骨架
+   侧栏在 parent-sidebar.css，这里是内容区的页头、卡片、按钮
+   ============================================================ */
+
+.pw-root {
+  --pw-ink: #16332f;
+  --pw-deep: #16403c;
+  --pw-paper: #f5f2ea;
+  --pw-line: #ebe6dc;
+  --pw-muted: #6f7c78;
+  --pw-faint: #9aa5a1;
+  --pw-bad: #b34a36;
+  --pw-ok: #2e7d5b;
+  --pw-warn: #b06e22;
+  --pw-blue: #31668c;
+
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  background: var(--pw-paper);
+  font-family: "PingFang SC", "Hiragino Sans GB", sans-serif;
+  color: var(--pw-ink);
+}
+
+.pw-content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ------------------------------ 页头 ------------------------------ */
+
+.pg-head {
+  height: 82px;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.pg-title {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--pw-ink);
+  letter-spacing: -0.3px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.pg-sub {
+  font-size: 14px;
+  color: var(--pw-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pg-acts {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* ------------------------------ 按钮 ------------------------------ */
+
+.pbtn {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 11px;
+  border: 1px solid #e0dacc;
+  background: #fff;
+  color: #3a4a46;
+  font-family: inherit;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pbtn:hover {
+  background: #fdfcf9;
+}
+
+.pbtn--dark {
+  background: var(--pw-deep);
+  border-color: var(--pw-deep);
+  color: #fff;
+  font-weight: 500;
+}
+
+.pbtn--dark:hover {
+  background: #1d514a;
+}
+
+.pbtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.pbtn--sm {
+  height: 32px;
+  padding: 0 13px;
+  font-size: 13px;
+  border-radius: 9px;
+}
+
+/* ------------------------------ 主体 ------------------------------ */
+
+.pg-body {
+  flex: 1;
+  min-height: 0;
+  padding: 0 40px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pcard {
+  background: #fff;
+  border: 1px solid var(--pw-line);
+  border-radius: 20px;
+  padding: 22px 26px;
+}
+
+.pcard-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--pw-ink);
+}
+
+.pcard-sub {
+  margin-top: 5px;
+  font-size: 12.5px;
+  color: var(--pw-faint);
+}
+
+/* ------------------------------ 标签 ------------------------------ */
+
+.ptag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ptag--blue {
+  background: #e8f0f7;
+  color: var(--pw-blue);
+}
+
+.ptag--green {
+  background: #e6f2ec;
+  color: var(--pw-ok);
+}
+
+.ptag--warm {
+  background: #fbf0e2;
+  color: var(--pw-warn);
+}
+
+.ptag--bad {
+  background: #fbeae7;
+  color: var(--pw-bad);
+}
+
+.ptag--gray {
+  background: #f3f0e8;
+  color: #8a8378;
+}
+
+/* ------------------------------ 空态 ------------------------------ */
+
+.pempty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  color: var(--pw-faint);
+}
+
+.pempty-mark {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: #f1f0ea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pempty-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: #2b3a36;
+  margin: 0;
+}
+
+.pempty-sub {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--pw-faint);
+  margin: 0;
+  max-width: 340px;
+}
+
+/* ------------------------------ 通用小件 ------------------------------ */
+
+.psearch {
+  flex: 1;
+  height: 44px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #e4ded1;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 9px;
+}
+
+.psearch input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--pw-ink);
+}
+
+.psearch input::placeholder {
+  color: #a8a196;
+}
+
+.pseg {
+  display: flex;
+  background: #ebe6dc;
+  border-radius: 11px;
+  padding: 3px;
+}
+
+.pseg-item {
+  height: 32px;
+  padding: 0 15px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--pw-muted);
+  cursor: pointer;
+}
+
+.pseg-item.is-on {
+  background: #fff;
+  color: var(--pw-ink);
+  font-weight: 600;
+}
+
+.pselect {
+  height: 40px;
+  padding: 0 13px;
+  border-radius: 10px;
+  border: 1px solid #e4ded1;
+  background: #fff;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: #4a5a55;
+  cursor: pointer;
+  outline: none;
+}
+
+/* ------------------------------ 返回孩子端 ------------------------------ */
+
+.pw-topbar {
+  height: 46px;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.pw-back-child {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 15px 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--pw-line);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--pw-muted);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.13s ease, background 0.13s ease;
+}
+
+.pw-back-child:hover {
+  background: #fff;
+  color: var(--pw-ink);
+  border-color: #d5cfc2;
+}
+
+:root[data-theme='dark'] .pw-back-child {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+:root[data-theme='dark'] .pw-back-child:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* 页面自己的页头紧跟着这条，稍微收一点上边距 */
+.pw-topbar + .pg-head {
+  height: 62px;
+}
+
+/* 页头那个「返回学生界面」—— 跟页面已有的按钮排一排，落在最右 */
+.pbtn--back {
+  color: var(--pw-muted);
+}
+
+.pbtn--back:hover {
+  color: var(--pw-ink);
+}
+
+.pbtn--back svg {
+  flex-shrink: 0;
+}

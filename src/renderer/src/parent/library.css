@@ -1,0 +1,328 @@
+/* ============================================================
+   家长端 · 错题题库
+   ============================================================ */
+
+.plb-root {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.plb-body {
+  gap: 12px;
+}
+
+.plb-filterbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.plb-subjbar {
+  display: flex;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.plb-sbtn {
+  height: 40px;
+  padding: 0 15px;
+  border-radius: 11px;
+  background: #fff;
+  border: 1px solid #e4ded1;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: #4a5a55;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.plb-sbtn.is-on {
+  background: var(--pw-deep);
+  border-color: var(--pw-deep);
+  color: #fff;
+  font-weight: 600;
+}
+
+.plb-cols {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 14px;
+}
+
+/* ------------------------------ 知识点树 ------------------------------ */
+
+.plb-tree {
+  width: 216px;
+  flex-shrink: 0;
+  background: #fff;
+  border: 1px solid var(--pw-line);
+  border-radius: 18px;
+  padding: 16px 12px;
+  overflow-y: auto;
+}
+
+.plb-tree::-webkit-scrollbar {
+  width: 0;
+}
+
+.plb-tree-title {
+  font-size: 11px;
+  color: var(--pw-faint);
+  letter-spacing: 0.8px;
+  padding: 0 8px;
+  margin-bottom: 10px;
+}
+
+.plb-tree-empty {
+  padding: 8px;
+  font-size: 12.5px;
+  color: var(--pw-faint);
+}
+
+.plb-tnode {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 9px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: #3a4a46;
+  cursor: pointer;
+  text-align: left;
+}
+
+.plb-tnode:hover {
+  background: #f7f9f8;
+}
+
+.plb-tnode.is-on {
+  background: #eff5f1;
+  color: var(--pw-deep);
+  font-weight: 600;
+}
+
+.plb-tnode.is-sub {
+  padding-left: 24px;
+  height: 32px;
+  font-size: 13px;
+  color: var(--pw-muted);
+}
+
+.plb-tnode.is-sub2 {
+  padding-left: 38px;
+  height: 30px;
+  font-size: 12.5px;
+  color: #8a8378;
+}
+
+.plb-tnode span:first-of-type {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plb-count {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: #b5aea1;
+  flex-shrink: 0;
+}
+
+.plb-caret {
+  flex-shrink: 0;
+}
+
+/* ------------------------------ 列表 ------------------------------ */
+
+.plb-listwrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 0;
+}
+
+.plb-bulk {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #8a8378;
+  padding: 0 4px;
+  flex-shrink: 0;
+}
+
+.plb-clear {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12.5px;
+  color: #8a8378;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.plb-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-right: 4px;
+}
+
+.plb-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.plb-list::-webkit-scrollbar-thumb {
+  background: #ded9cd;
+  border-radius: 4px;
+}
+
+.plb-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px 12px 10px;
+  background: #fff;
+  border: 1px solid var(--pw-line);
+  border-radius: 15px;
+  flex-shrink: 0;
+  transition: border-color 0.12s ease;
+}
+
+.plb-row:hover {
+  border-color: #d9d3c5;
+}
+
+.plb-check {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  border: 1.6px solid #d8d3c6;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.plb-check.is-on {
+  background: var(--pw-deep);
+  border-color: var(--pw-deep);
+}
+
+.plb-thumb {
+  width: 42px;
+  height: 54px;
+  border-radius: 8px;
+  background: #faf8f2;
+  border: 1px solid #efebe1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #b5aea1;
+}
+
+.plb-main {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.plb-stem {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #22302c;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.plb-path {
+  font-size: 11.5px;
+  color: var(--pw-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plb-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.plb-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.plb-next {
+  font-size: 11.5px;
+  color: #b5aea1;
+}
+
+.plb-next.is-late {
+  color: #c4703f;
+  font-weight: 600;
+}
+
+.plb-arrow {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid #ede9df;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.plb-arrow:hover {
+  border-color: #cfc8b8;
+}
+
+.plb-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pw-faint);
+  font-size: 13.5px;
+  min-height: 160px;
+}

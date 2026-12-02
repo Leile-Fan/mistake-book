@@ -1,0 +1,585 @@
+/* ============================================================
+   做错题集（孩子端）
+   左边三步选，右边立刻看到打出来什么样
+   ============================================================ */
+
+.wb-root {
+  --wb-ink: #16332f;
+  --wb-deep: #16403c;
+  --wb-paper: #f5f2ea;
+  --wb-line: #ebe6dc;
+  --wb-muted: #6f7c78;
+  --wb-faint: #9aa5a1;
+
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--wb-paper);
+  font-family: "PingFang SC", "Hiragino Sans GB", sans-serif;
+  color: var(--wb-ink);
+}
+
+/* ------------------------------ 顶栏 ------------------------------ */
+
+
+
+
+
+
+/* ------------------------------ 主体 ------------------------------ */
+
+.wb-main {
+  flex: 1;
+  min-height: 0;
+  padding: 0 40px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.wb-title {
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--wb-ink);
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+
+.wb-sub {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--wb-muted);
+}
+
+.wb-cols {
+  margin-top: 18px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 26px;
+}
+
+/* ------------------------------ 左：三步 ------------------------------ */
+
+.wb-steps {
+  width: 440px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.wb-steps::-webkit-scrollbar {
+  width: 0;
+}
+
+.wb-step-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.wb-sn {
+  width: 23px;
+  height: 23px;
+  border-radius: 8px;
+  background: var(--wb-deep);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wb-st {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--wb-ink);
+}
+
+.wb-subj-row {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wb-subj {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid #e4ded1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: inherit;
+  font-size: 15px;
+  color: #3a4a46;
+  cursor: pointer;
+}
+
+.wb-subj em {
+  font-style: normal;
+  font-size: 12.5px;
+  color: #a8a196;
+}
+
+.wb-subj.is-on {
+  background: var(--wb-deep);
+  border-color: var(--wb-deep);
+  color: #fff;
+  font-weight: 600;
+}
+
+.wb-subj.is-on em {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.wb-opts {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wb-opt {
+  height: 54px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid #e4ded1;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 12px;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.12s ease;
+}
+
+.wb-opt.is-on {
+  border: 2px solid var(--wb-deep);
+  background: #fcfefc;
+}
+
+.wb-opt:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.wb-radio {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #d8d3c6;
+  flex-shrink: 0;
+}
+
+.wb-opt.is-on .wb-radio {
+  border-color: var(--wb-deep);
+  background: radial-gradient(circle at center, var(--wb-deep) 0 5px, transparent 5.5px);
+}
+
+.wb-opt-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wb-opt-text {
+  font-size: 15px;
+  color: #2b3a36;
+}
+
+.wb-opt.is-on .wb-opt-text {
+  font-weight: 600;
+  color: var(--wb-ink);
+}
+
+.wb-opt-hint {
+  font-size: 12px;
+  color: var(--wb-faint);
+}
+
+.wb-opt-num {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--wb-faint);
+  flex-shrink: 0;
+}
+
+.wb-vers {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wb-ver {
+  border-radius: 15px;
+  background: #fff;
+  border: 1px solid #e4ded1;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wb-ver.is-on {
+  border: 2px solid var(--wb-deep);
+  background: #fcfefc;
+}
+
+.wb-ver-ic {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: #f3f0e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wb-ver.is-on .wb-ver-ic {
+  background: #e7efea;
+}
+
+.wb-ver-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wb-ver-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--wb-ink);
+}
+
+.wb-ver-desc {
+  font-size: 12.5px;
+  color: #8a8378;
+}
+
+/* ------------------------------ 右：预览 ------------------------------ */
+
+.wb-preview {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.wb-pv-label {
+  font-size: 12px;
+  color: var(--wb-faint);
+  letter-spacing: 0.4px;
+}
+
+.wb-sheets {
+  margin-top: 12px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.wb-sheet-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.wb-sheet {
+  width: 230px;
+  height: 325px;
+  background: #fff;
+  border-radius: 3px;
+  box-shadow: 0 8px 24px rgba(30, 40, 35, 0.1), 0 2px 5px rgba(30, 40, 35, 0.05);
+  display: flex;
+  overflow: hidden;
+}
+
+.wb-bind {
+  width: 26px;
+  background: #fbfaf6;
+  border-right: 1px dashed #e4ded1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 42px;
+  gap: 48px;
+  flex-shrink: 0;
+}
+
+.wb-hole {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--wb-paper);
+  border: 1px solid #e8e3d7;
+}
+
+.wb-pg {
+  flex: 1;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.wb-pg-h {
+  display: flex;
+  align-items: center;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #edeae2;
+}
+
+.wb-pg-h span {
+  font-size: 6px;
+  color: #a8a196;
+}
+
+.wb-pg-h b {
+  margin-left: auto;
+  font-size: 6px;
+  color: #d26a55;
+  font-weight: 600;
+}
+
+.wb-q {
+  margin-top: 9px;
+}
+
+.wb-q-t {
+  font-size: 6.5px;
+  color: #1d514a;
+  font-weight: 600;
+}
+
+.wb-q-s {
+  margin-top: 4px;
+  font-size: 6px;
+  line-height: 1.5;
+  color: #3a4a46;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.wb-ans {
+  margin-top: 6px;
+  border: 1px dashed #e0dacc;
+  border-radius: 3px;
+  height: 36px;
+}
+
+.wb-ans.is-small {
+  height: 22px;
+}
+
+.wb-cmp {
+  margin-top: 5px;
+  display: flex;
+  gap: 4px;
+}
+
+.wb-c2 {
+  flex: 1;
+  border-radius: 3px;
+  padding: 4px 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.wb-c2b {
+  background: #fbf1ee;
+}
+
+.wb-c2g {
+  background: #f1f7f3;
+}
+
+.wb-c2l {
+  font-size: 4.8px;
+  font-weight: 600;
+}
+
+.wb-c2b .wb-c2l {
+  color: #b34a36;
+}
+
+.wb-c2g .wb-c2l {
+  color: #2e7d5b;
+}
+
+.wb-c2line {
+  height: 2px;
+  border-radius: 1px;
+}
+
+.wb-c2b .wb-c2line {
+  background: #f0cfc7;
+}
+
+.wb-c2g .wb-c2line {
+  background: #cfe6d7;
+}
+
+.wb-sheet-cap {
+  font-size: 12.5px;
+  color: var(--wb-muted);
+  font-weight: 500;
+}
+
+/* 没有解析时的提示卡 */
+.wb-no-analysis {
+  width: 230px;
+  height: 325px;
+  border: 1.5px dashed #d5cfc0;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--wb-faint);
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* 空态 */
+.wb-pv-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--wb-faint);
+}
+
+.wb-pv-empty p {
+  margin: 6px 0 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--wb-muted);
+}
+
+.wb-pv-empty span {
+  font-size: 12.5px;
+}
+
+/* ------------------------------ 底栏 ------------------------------ */
+
+.wb-bar {
+  margin-top: 16px;
+  height: 68px;
+  border-radius: 19px;
+  background: var(--wb-deep);
+  display: flex;
+  align-items: center;
+  padding: 0 10px 0 24px;
+  flex-shrink: 0;
+}
+
+.wb-bar-text {
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.wb-bar-text b {
+  color: #fff;
+  font-weight: 600;
+}
+
+.wb-bar-btn {
+  margin-left: auto;
+  height: 50px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 14px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.wb-bar-btn span {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--wb-deep);
+}
+
+.wb-bar-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ------------------------------ 窄窗口 ------------------------------ */
+
+@media (max-width: 1180px) {
+  .wb-top,
+  .wb-main {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  .wb-title {
+    font-size: 28px;
+  }
+
+  .wb-steps {
+    width: 380px;
+  }
+
+  .wb-sheet {
+    width: 190px;
+    height: 270px;
+  }
+}
+
+/* 底栏的「打印预览」—— 次要按钮，冲在深绿底上做描边 */
+.wb-bar-btn--preview {
+  margin-left: auto;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.wb-bar-btn--preview:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.wb-bar-btn--preview span {
+  font-size: 14.5px;
+  font-weight: 500;
+  /* 主按钮的字是墨绿的，这儿得按回白的 —— 不然深绿字搁深绿底上 */
+  color: #fff;
+}
+
+/* 预览按钮顶到左边后，打印按钮就别再抢 margin 了 */
+.wb-bar-btn--preview + .wb-bar-btn {
+  margin-left: 10px;
+}

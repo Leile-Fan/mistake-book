@@ -1,0 +1,1158 @@
+/* ============================================================
+   深色主题 —— 孩子端其他页面
+   ============================================================
+
+   这些页面各自有一套 --xx-ink / deep / paper / line / muted / faint，
+   底色和卡片却大多把 #fff 写死了。这里两层一起铺：
+     1. 把六件套换成深色的一套（文字、边框、主色自动跟上）
+     2. 把写死白底的卡片、标签、状态块改成半透明深面板
+
+   浅色下本文件完全不生效。
+   ============================================================ */
+
+/* ------------------------------ 页面底色 ------------------------------ */
+
+:root[data-theme='dark'] .ml-root,
+:root[data-theme='dark'] .qd-root,
+:root[data-theme='dark'] .tr-root,
+:root[data-theme='dark'] .rf-root,
+:root[data-theme='dark'] .wb-root,
+:root[data-theme='dark'] .tp-root,
+:root[data-theme='dark'] .ib-root {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+/* ------------------------------ 六件套换色 ------------------------------ */
+
+:root[data-theme='dark'] .ml-root {
+  --ml-ink: #f8fafc;
+  --ml-deep: #3b82f6;
+  --ml-paper: #0f172a;
+  --ml-line: rgba(255, 255, 255, 0.1);
+  --ml-muted: rgba(255, 255, 255, 0.62);
+  --ml-faint: rgba(255, 255, 255, 0.42);
+}
+
+:root[data-theme='dark'] .qd-root {
+  --qd-ink: #f8fafc;
+  --qd-deep: #3b82f6;
+  --qd-line: rgba(255, 255, 255, 0.1);
+  --qd-muted: rgba(255, 255, 255, 0.62);
+  --qd-faint: rgba(255, 255, 255, 0.42);
+}
+
+:root[data-theme='dark'] .tr-root {
+  --tr-ink: #f8fafc;
+  --tr-deep: #3b82f6;
+  --tr-paper: #0f172a;
+  --tr-line: rgba(255, 255, 255, 0.1);
+  --tr-muted: rgba(255, 255, 255, 0.62);
+  --tr-faint: rgba(255, 255, 255, 0.42);
+}
+
+:root[data-theme='dark'] .rf-root {
+  --rf-ink: #f8fafc;
+  --rf-deep: #3b82f6;
+  --rf-paper: #0f172a;
+  --rf-line: rgba(255, 255, 255, 0.1);
+  --rf-muted: rgba(255, 255, 255, 0.62);
+  --rf-faint: rgba(255, 255, 255, 0.42);
+}
+
+:root[data-theme='dark'] .wb-root {
+  --wb-ink: #f8fafc;
+  --wb-deep: #3b82f6;
+  --wb-paper: #0f172a;
+  --wb-line: rgba(255, 255, 255, 0.1);
+  --wb-muted: rgba(255, 255, 255, 0.62);
+  --wb-faint: rgba(255, 255, 255, 0.42);
+}
+
+:root[data-theme='dark'] .tp-root {
+  --tp-ink: #f8fafc;
+  --tp-deep: #3b82f6;
+  --tp-paper: #0f172a;
+  --tp-line: rgba(255, 255, 255, 0.1);
+  --tp-muted: rgba(255, 255, 255, 0.62);
+  --tp-faint: rgba(255, 255, 255, 0.42);
+}
+
+:root[data-theme='dark'] .ib-root {
+  --ib-ink: #f8fafc;
+  --ib-deep: #3b82f6;
+  --ib-paper: #0f172a;
+  --ib-line: rgba(255, 255, 255, 0.1);
+  --ib-muted: rgba(255, 255, 255, 0.62);
+  --ib-faint: rgba(255, 255, 255, 0.42);
+}
+
+/* ------------------------------ 我的错题本 ------------------------------ */
+
+:root[data-theme='dark'] .ml-subj,
+:root[data-theme='dark'] .ml-f,
+:root[data-theme='dark'] .ml-f-right,
+:root[data-theme='dark'] .ml-card,
+:root[data-theme='dark'] .ml-empty-mark,
+:root[data-theme='dark'] .ml-detail-layer {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+:root[data-theme='dark'] .ml-subj.is-on {
+  background: #3b82f6;
+  border-color: #3b82f6;
+}
+
+:root[data-theme='dark'] .ml-f.is-on {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: rgba(59, 130, 246, 0.32);
+  color: #93c5fd;
+}
+
+:root[data-theme='dark'] .ml-c-tag {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.66);
+}
+
+:root[data-theme='dark'] .ml-c-tag.is-blue {
+  background: rgba(96, 165, 250, 0.16);
+  color: #93c5fd;
+}
+
+:root[data-theme='dark'] .ml-c-tag.is-ok {
+  background: rgba(74, 222, 128, 0.14);
+  color: #86efac;
+}
+
+:root[data-theme='dark'] .ml-c-tag.is-warm {
+  background: rgba(251, 191, 36, 0.16);
+  color: #fcd34d;
+}
+
+:root[data-theme='dark'] .ml-c-stem {
+  color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .ml-pick {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+:root[data-theme='dark'] .ml-bar {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+:root[data-theme='dark'] .ml-bar.is-on {
+  background: #1d4ed8;
+}
+
+:root[data-theme='dark'] .ml-bar-btn {
+  background: #f8fafc;
+}
+
+:root[data-theme='dark'] .ml-bar-btn span {
+  color: #0f172a;
+}
+
+/* ------------------------------ 题目详情 ------------------------------ */
+
+:root[data-theme='dark'] .qd-back,
+:root[data-theme='dark'] .qd-stem-card,
+:root[data-theme='dark'] .qd-card,
+:root[data-theme='dark'] .qd-empty {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+:root[data-theme='dark'] .qd-tag {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.66);
+}
+
+:root[data-theme='dark'] .qd-tag.is-subject {
+  background: rgba(59, 130, 246, 0.18);
+  color: #93c5fd;
+}
+
+:root[data-theme='dark'] .qd-stem,
+:root[data-theme='dark'] .qd-option,
+:root[data-theme='dark'] .qd-insight,
+:root[data-theme='dark'] .qd-step-text,
+:root[data-theme='dark'] .qd-ans-text {
+  color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .qd-ans {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme='dark'] .qd-ans.is-bad {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.22);
+}
+
+:root[data-theme='dark'] .qd-ans.is-good {
+  background: rgba(74, 222, 128, 0.1);
+  border-color: rgba(74, 222, 128, 0.22);
+}
+
+:root[data-theme='dark'] .qd-log {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme='dark'] .qd-ks-chip {
+  background: rgba(59, 130, 246, 0.14);
+  color: #93c5fd;
+}
+
+:root[data-theme='dark'] .qd-ks-chip.is-chapter {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.66);
+}
+
+:root[data-theme='dark'] .qd-step-num {
+  background: rgba(59, 130, 246, 0.18);
+  color: #93c5fd;
+}
+
+:root[data-theme='dark'] .qd-path-col.is-bad {
+  background: rgba(248, 113, 113, 0.09);
+}
+
+:root[data-theme='dark'] .qd-path-col.is-good {
+  background: rgba(74, 222, 128, 0.09);
+}
+
+:root[data-theme='dark'] .qd-path-step,
+:root[data-theme='dark'] .qd-extend li {
+  color: #cbd5e1;
+}
+
+:root[data-theme='dark'] .qd-fork {
+  background: rgba(251, 191, 36, 0.12);
+  color: #fcd34d;
+}
+
+:root[data-theme='dark'] .qd-regen {
+  border-color: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.66);
+}
+
+:root[data-theme='dark'] .qd-empty-mark {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+:root[data-theme='dark'] .qd-pick {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+}
+
+/* ------------------------------ 今日复习 ------------------------------ */
+
+:root[data-theme='dark'] .tr-paper,
+:root[data-theme='dark'] .tr-timer,
+:root[data-theme='dark'] .tr-note,
+:root[data-theme='dark'] .tr-qchip,
+:root[data-theme='dark'] .tr-stat {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+:root[data-theme='dark'] .tr-round {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.66);
+}
+
+:root[data-theme='dark'] .tr-stem,
+:root[data-theme='dark'] .tr-option,
+:root[data-theme='dark'] .tr-checked-answer {
+  color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .tr-write-area {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+:root[data-theme='dark'] .tr-write-icon {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+:root[data-theme='dark'] .tr-checked {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme='dark'] .tr-judge--ok {
+  background: rgba(74, 222, 128, 0.12);
+  border-color: rgba(74, 222, 128, 0.28);
+  color: #86efac;
+}
+
+:root[data-theme='dark'] .tr-judge--bad {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.26);
+  color: #fca5a5;
+}
+
+:root[data-theme='dark'] .tr-skip-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.66);
+}
+
+:root[data-theme='dark'] .tr-sched-row button {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+}
+
+/* ------------------------------ 认知复盘 ------------------------------ */
+
+:root[data-theme='dark'] .rf-card,
+:root[data-theme='dark'] .rf-tag-plain,
+:root[data-theme='dark'] .rf-answer-block,
+:root[data-theme='dark'] .rf-correct,
+:root[data-theme='dark'] .rf-answer-toggle {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+:root[data-theme='dark'] .rf-verdict.is-wrong {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.24);
+}
+
+:root[data-theme='dark'] .rf-verdict.is-unknown {
+  background: rgba(251, 191, 36, 0.1);
+  border-color: rgba(251, 191, 36, 0.24);
+}
+
+:root[data-theme='dark'] .rf-ab-score.is-good {
+  background: rgba(74, 222, 128, 0.14);
+  color: #86efac;
+}
+
+:root[data-theme='dark'] .rf-ab-input {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+}
+
+:root[data-theme='dark'] .rf-hint-know-name {
+  color: #93c5fd;
+}
+
+/* ------------------------------ 做错题集 ------------------------------ */
+
+:root[data-theme='dark'] .wb-subj,
+:root[data-theme='dark'] .wb-opt,
+:root[data-theme='dark'] .wb-ver,
+:root[data-theme='dark'] .wb-sheet,
+:root[data-theme='dark'] .wb-bind {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+:root[data-theme='dark'] .wb-subj.is-on,
+:root[data-theme='dark'] .wb-ver.is-on,
+:root[data-theme='dark'] .wb-opt.is-on {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: rgba(59, 130, 246, 0.36);
+  color: #93c5fd;
+}
+
+:root[data-theme='dark'] .wb-c2b,
+:root[data-theme='dark'] .wb-c2g {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+:root[data-theme='dark'] .wb-ver-ic {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme='dark'] .wb-bar-btn {
+  background: #f8fafc;
+}
+
+:root[data-theme='dark'] .wb-bar-btn span {
+  color: #0f172a;
+}
+
+/* ------------------------------ 讲题 ------------------------------ */
+
+:root[data-theme='dark'] .tp-right,
+:root[data-theme='dark'] .tp-photo,
+:root[data-theme='dark'] .tp-empty-mark,
+:root[data-theme='dark'] .tp-note {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+:root[data-theme='dark'] .tp-chip,
+:root[data-theme='dark'] .tp-btn-ghost {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+:root[data-theme='dark'] .tp-chip.is-on {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(59, 130, 246, 0.4);
+  color: #93c5fd;
+}
+
+:root[data-theme='dark'] .tp-input {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+}
+
+/* ------------------------------ 收件箱 ------------------------------ */
+
+:root[data-theme='dark'] .ib-item,
+:root[data-theme='dark'] .ib-panel,
+:root[data-theme='dark'] .ib-tip,
+:root[data-theme='dark'] .ib-empty-mark {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+:root[data-theme='dark'] .ib-thumb {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+:root[data-theme='dark'] .ib-pill--warn {
+  background: rgba(251, 191, 36, 0.14);
+  border-color: rgba(251, 191, 36, 0.3);
+  color: #fcd34d;
+}
+
+:root[data-theme='dark'] .ib-pill--ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ------------------------------ 调试导航条 ------------------------------ */
+
+:root[data-theme='dark'] .app-nav {
+  background: rgba(10, 16, 30, 0.92);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme='dark'] .app-nav__brand,
+:root[data-theme='dark'] .app-nav__tab {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+:root[data-theme='dark'] .app-nav__tab--active {
+  background: #3b82f6;
+  color: #fff;
+}
+
+:root[data-theme='dark'] .app-pages {
+  background: #141c2e;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme='dark'] .app-pages__item {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+:root[data-theme='dark'] .app-pages__item:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* ------------------------------ 认知复盘：补漏 ------------------------------ */
+/* 题干和 AI 解析区把深色写死了（#22302c / #2b3a36），公式是继承来的 */
+
+:root[data-theme='dark'] .rf-stem-intro,
+:root[data-theme='dark'] .rf-stem-sub,
+:root[data-theme='dark'] .rf-stem-subno,
+:root[data-theme='dark'] .rf-ab-label,
+:root[data-theme='dark'] .rf-hint-title,
+:root[data-theme='dark'] .rf-hint-pre,
+:root[data-theme='dark'] .rf-hint-list-item,
+:root[data-theme='dark'] .rf-opt-key {
+  color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .rf-tag {
+  background: rgba(59, 130, 246, 0.16);
+  color: #93c5fd;
+}
+
+/* 五个「当时什么情况」的选项卡 */
+:root[data-theme='dark'] .rf-opt {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+:root[data-theme='dark'] .rf-opt:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(96, 165, 250, 0.4);
+}
+
+/* ------------------------------ 做错题集：补漏 ------------------------------ */
+
+:root[data-theme='dark'] .wb-subj,
+:root[data-theme='dark'] .wb-opt,
+:root[data-theme='dark'] .wb-ver,
+:root[data-theme='dark'] .wb-c2b,
+:root[data-theme='dark'] .wb-c2g,
+:root[data-theme='dark'] .wb-sheet {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme='dark'] .wb-subj span,
+:root[data-theme='dark'] .wb-opt-main,
+:root[data-theme='dark'] .wb-opt-text,
+:root[data-theme='dark'] .wb-ver-main,
+:root[data-theme='dark'] .wb-q-t,
+:root[data-theme='dark'] .wb-q-s,
+:root[data-theme='dark'] .wb-c2l {
+  color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .wb-opt-text,
+:root[data-theme='dark'] .wb-q-s {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+:root[data-theme='dark'] .wb-subj.is-on span,
+:root[data-theme='dark'] .wb-ver.is-on .wb-ver-main {
+  color: #93c5fd;
+}
+
+/* ------------------------------ 收件箱 / 讲题：补漏 ------------------------------ */
+
+:root[data-theme='dark'] .ib-empty-title,
+:root[data-theme='dark'] .ib-step-text,
+:root[data-theme='dark'] .ib-tip,
+:root[data-theme='dark'] .ib-title,
+:root[data-theme='dark'] .ib-item-name {
+  color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .ib-step-text,
+:root[data-theme='dark'] .ib-tip {
+  color: rgba(255, 255, 255, 0.66);
+}
+
+/* 讲题页里那些没类名的文字 */
+:root[data-theme='dark'] .tp-root .tp-title,
+:root[data-theme='dark'] .tp-root p,
+:root[data-theme='dark'] .tp-root h1,
+:root[data-theme='dark'] .tp-root h2 {
+  color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .tp-root select,
+:root[data-theme='dark'] .tp-root option {
+  background: #16203a;
+  color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .tp-left {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+/* ============================================================
+   流程页：拍照检查 / 识别中 / 识别核对 / 提交结果
+   拍照页（.cc-root）本来就是深色取景界面，不用改
+   ============================================================ */
+
+/* ------------------------------ 拍完检查 ------------------------------ */
+
+:root[data-theme='dark'] .pc-root {
+  --pc-ink: #f8fafc;
+  --pc-deep: #3b82f6;
+  --pc-paper: #0f172a;
+  --pc-line: rgba(255, 255, 255, 0.1);
+  --pc-muted: rgba(255, 255, 255, 0.62);
+  --pc-faint: rgba(255, 255, 255, 0.42);
+  --pc-ok: #4ade80;
+  --pc-warn: #fbbf24;
+
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+:root[data-theme='dark'] .pc-photo-card,
+:root[data-theme='dark'] .pc-tool,
+:root[data-theme='dark'] .pc-thumb,
+:root[data-theme='dark'] .pc-add,
+:root[data-theme='dark'] .pc-btn-sub,
+:root[data-theme='dark'] .pc-columns-btn,
+:root[data-theme='dark'] .pc-verdict {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .pc-shot {
+  background: #0b1220;
+}
+
+:root[data-theme='dark'] .pc-corner-dot {
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(15, 23, 42, 0.6);
+}
+
+/* ------------------------------ 识别中 ------------------------------ */
+
+:root[data-theme='dark'] .rp-root {
+  --rp-deep: #3b82f6;
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+:root[data-theme='dark'] .rp-card {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+:root[data-theme='dark'] .rp-ring-spin {
+  border-color: rgba(59, 130, 246, 0.2);
+  border-top-color: #3b82f6;
+}
+
+:root[data-theme='dark'] .rp-bar {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ------------------------------ 提交结果 ------------------------------ */
+
+:root[data-theme='dark'] .cd-root {
+  --cd-deep: #3b82f6;
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+:root[data-theme='dark'] .cd-card {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+:root[data-theme='dark'] .cd-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .cd-btn.is-main {
+  background: #3b82f6;
+  border-color: #3b82f6;
+}
+
+:root[data-theme='dark'] .cd-note.is-warm {
+  background: rgba(251, 191, 36, 0.12);
+  color: #fcd34d;
+}
+
+:root[data-theme='dark'] .cd-note.is-bad {
+  background: rgba(248, 113, 113, 0.1);
+  color: #fca5a5;
+}
+
+/* ------------------------------ 识别核对 ------------------------------ */
+
+:root[data-theme='dark'] .rr-root {
+  --rr-ink: #f8fafc;
+  --rr-deep: #3b82f6;
+  --rr-paper: #0f172a;
+  --rr-line: rgba(255, 255, 255, 0.1);
+  --rr-muted: rgba(255, 255, 255, 0.62);
+  --rr-faint: rgba(255, 255, 255, 0.42);
+  --rr-ok: #4ade80;
+  --rr-warn: #fbbf24;
+  --rr-bad: #f87171;
+
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+:root[data-theme='dark'] .rr-image-card,
+:root[data-theme='dark'] .rr-panel,
+:root[data-theme='dark'] .rr-mini,
+:root[data-theme='dark'] .rr-exit {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* 图片底衬：深色下用更暗的衬底，照片才跳得出来 */
+:root[data-theme='dark'] .rr-stage,
+:root[data-theme='dark'] .rr-noimg {
+  background: #0b1220;
+}
+
+:root[data-theme='dark'] .rr-item {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .rr-item--ok {
+  background: rgba(74, 222, 128, 0.08);
+  border-color: rgba(74, 222, 128, 0.24);
+}
+
+:root[data-theme='dark'] .rr-item--failed {
+  background: rgba(248, 113, 113, 0.09);
+  border-color: rgba(248, 113, 113, 0.24);
+}
+
+:root[data-theme='dark'] .rr-item--retrying {
+  background: rgba(251, 191, 36, 0.09);
+  border-color: rgba(251, 191, 36, 0.24);
+}
+
+:root[data-theme='dark'] .rr-item--escalated {
+  background: rgba(251, 191, 36, 0.1);
+  border-color: rgba(251, 191, 36, 0.28);
+}
+
+:root[data-theme='dark'] .rr-low {
+  background: rgba(251, 191, 36, 0.16);
+  color: #fcd34d;
+}
+
+:root[data-theme='dark'] .rr-reason {
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
+}
+
+/* 拍完检查：悬浮工具条 + 右上角退出 */
+:root[data-theme='dark'] .pc-shot-tools {
+  background: rgba(20, 30, 50, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme='dark'] .pc-tool {
+  background: rgba(255, 255, 255, 0.07);
+  color: #cbd5e1;
+}
+
+:root[data-theme='dark'] .pc-tool.is-on {
+  background: #3b82f6;
+  color: #fff;
+}
+
+:root[data-theme='dark'] .pc-exit {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+}
+
+/* 核对页：题目卡片里的题干 */
+:root[data-theme='dark'] .rr-item-stem {
+  color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .rr-item-meta {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* 结果页标题跟着 --cd-deep 走，深色下主色是蓝的，标题得单独按回白色 */
+:root[data-theme='dark'] .cd-title {
+  color: #f8fafc;
+}
+
+/* ============================================================
+   家长端
+   ============================================================ */
+
+/* ------------------------------ 骨架与变量 ------------------------------ */
+
+:root[data-theme='dark'] .pw-root {
+  --pw-ink: #f8fafc;
+  --pw-deep: #3b82f6;
+  --pw-paper: #0f172a;
+  --pw-line: rgba(255, 255, 255, 0.1);
+  --pw-muted: rgba(255, 255, 255, 0.62);
+  --pw-faint: rgba(255, 255, 255, 0.42);
+  --pw-bad: #f87171;
+  --pw-ok: #4ade80;
+  --pw-warn: #fbbf24;
+  --pw-blue: #60a5fa;
+
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+/* 通用零件：按钮、卡片、搜索框、下拉、分段器 */
+:root[data-theme='dark'] .pbtn,
+:root[data-theme='dark'] .pcard,
+:root[data-theme='dark'] .psearch,
+:root[data-theme='dark'] .pselect,
+:root[data-theme='dark'] .pseg,
+:root[data-theme='dark'] .pempty-mark {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .pbtn:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+:root[data-theme='dark'] .pseg-item.is-on,
+:root[data-theme='dark'] .pbtn--dark {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: #fff;
+}
+
+:root[data-theme='dark'] .ptag--warm {
+  background: rgba(251, 191, 36, 0.16);
+  color: #fcd34d;
+}
+
+:root[data-theme='dark'] .ptag--bad {
+  background: rgba(248, 113, 113, 0.14);
+  color: #fca5a5;
+}
+
+:root[data-theme='dark'] .ptag--gray {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.66);
+}
+
+:root[data-theme='dark'] .ptag--green {
+  background: rgba(74, 222, 128, 0.14);
+  color: #86efac;
+}
+
+:root[data-theme='dark'] .ptag--blue {
+  background: rgba(96, 165, 250, 0.16);
+  color: #93c5fd;
+}
+
+/* ------------------------------ 今日复核 ------------------------------ */
+
+:root[data-theme='dark'] .pr-imgcard,
+:root[data-theme='dark'] .pr-result,
+:root[data-theme='dark'] .pr-reflect,
+:root[data-theme='dark'] .pr-parse {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme='dark'] .pr-shot {
+  background: #0b1220;
+}
+
+:root[data-theme='dark'] .pr-input,
+:root[data-theme='dark'] .pr-taginput {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+}
+
+:root[data-theme='dark'] .pr-ans--bad {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.22);
+}
+
+:root[data-theme='dark'] .pr-ans--good {
+  background: rgba(74, 222, 128, 0.1);
+  border-color: rgba(74, 222, 128, 0.22);
+}
+
+/* ------------------------------ 错题题库 ------------------------------ */
+
+:root[data-theme='dark'] .plb-sbtn,
+:root[data-theme='dark'] .plb-tree,
+:root[data-theme='dark'] .plb-row {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+:root[data-theme='dark'] .plb-sbtn.is-on {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: #fff;
+}
+
+:root[data-theme='dark'] .plb-tnode:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+:root[data-theme='dark'] .plb-check,
+:root[data-theme='dark'] .plb-thumb {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* ------------------------------ 错题详情 ------------------------------ */
+
+:root[data-theme='dark'] .pd-imgcard,
+:root[data-theme='dark'] .pd-input {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+}
+
+:root[data-theme='dark'] .pd-shot {
+  background: #0b1220;
+}
+
+:root[data-theme='dark'] .pd-ans--bad {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.22);
+}
+
+:root[data-theme='dark'] .pd-ans--good {
+  background: rgba(74, 222, 128, 0.1);
+  border-color: rgba(74, 222, 128, 0.22);
+}
+
+:root[data-theme='dark'] .pd-cmp--bad {
+  background: rgba(248, 113, 113, 0.08);
+}
+
+:root[data-theme='dark'] .pd-cmp--good {
+  background: rgba(74, 222, 128, 0.08);
+}
+
+:root[data-theme='dark'] .pd-cmp-num.is-bad {
+  background: rgba(248, 113, 113, 0.2);
+  color: #fca5a5;
+}
+
+:root[data-theme='dark'] .pd-fork {
+  background: rgba(251, 191, 36, 0.12);
+  color: #fcd34d;
+}
+
+/* ------------------------------ 错因分析 ------------------------------ */
+
+:root[data-theme='dark'] .pa-kpi,
+:root[data-theme='dark'] .pa-to-plan {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme='dark'] .pa-bar-track {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ------------------------------ 改进计划 ------------------------------ */
+
+:root[data-theme='dark'] .ip-card,
+:root[data-theme='dark'] .ip-form,
+:root[data-theme='dark'] .ip-input,
+:root[data-theme='dark'] .ip-empty-mark {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+}
+
+:root[data-theme='dark'] .ip-mini {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .ip-log {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* ------------------------------ 打印中心 ------------------------------ */
+
+:root[data-theme='dark'] .pt-pick {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme='dark'] .pt-pick.is-on {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+:root[data-theme='dark'] .pt-cbox,
+:root[data-theme='dark'] .pt-preview,
+:root[data-theme='dark'] .pt-pv-row {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme='dark'] .pt-pick-tag.is-warm {
+  background: rgba(251, 191, 36, 0.16);
+  color: #fcd34d;
+}
+
+/* ------------------------------ 知识卡片 ------------------------------ */
+
+:root[data-theme='dark'] .pcd-fpill,
+:root[data-theme='dark'] .pcd-card,
+:root[data-theme='dark'] .pcd-formula,
+:root[data-theme='dark'] .pcd-modal,
+:root[data-theme='dark'] .pcd-chip,
+:root[data-theme='dark'] .pcd-input {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .pcd-type.is-amber {
+  background: rgba(251, 191, 36, 0.16);
+  color: #fcd34d;
+}
+
+:root[data-theme='dark'] .pcd-act:hover,
+:root[data-theme='dark'] .pcd-modal-x:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ------------------------------ 设置 ------------------------------ */
+
+:root[data-theme='dark'] .st-card,
+:root[data-theme='dark'] .st-input,
+:root[data-theme='dark'] .st-kv-item {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+}
+
+:root[data-theme='dark'] .st-btn,
+:root[data-theme='dark'] .st-mini {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .st-btn:hover:not(:disabled),
+:root[data-theme='dark'] .st-mini:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme='dark'] .st-badge.is-warn {
+  background: rgba(251, 191, 36, 0.16);
+  color: #fcd34d;
+}
+
+:root[data-theme='dark'] .st-badge.is-bad {
+  background: rgba(248, 113, 113, 0.14);
+  color: #fca5a5;
+}
+
+:root[data-theme='dark'] .st-card--dev {
+  background: rgba(59, 130, 246, 0.08);
+  border-color: rgba(59, 130, 246, 0.24);
+}
+
+/* 家长端补漏 */
+:root[data-theme='dark'] .pempty-title {
+  color: #f8fafc;
+}
+
+:root[data-theme='dark'] .ps-item {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+:root[data-theme='dark'] .ps-item.is-active {
+  color: #fff;
+}
+
+/* 家长端：各页文字补漏 */
+:root[data-theme='dark'] .plb-sbtn,
+:root[data-theme='dark'] .plb-tnode,
+:root[data-theme='dark'] .plb-main,
+:root[data-theme='dark'] .pa-bar-label,
+:root[data-theme='dark'] .pt-pick-body,
+:root[data-theme='dark'] .pt-pv-stem,
+:root[data-theme='dark'] .pcd-title,
+:root[data-theme='dark'] .pcd-text {
+  color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .plb-sbtn.is-on {
+  color: #fff;
+}
+
+/* 题库行的题干（含公式） */
+:root[data-theme='dark'] .plb-stem {
+  color: #e2e8f0;
+}
+
+/* 家长端详情：题干 / 答案 / 步骤 / 路径 */
+:root[data-theme='dark'] .pd-ival,
+:root[data-theme='dark'] .pd-anstext,
+:root[data-theme='dark'] .pd-cmp-step,
+:root[data-theme='dark'] .pd-ex-step,
+:root[data-theme='dark'] .pd-stem,
+:root[data-theme='dark'] .pd-ex-text,
+:root[data-theme='dark'] .pd-ex-why,
+:root[data-theme='dark'] .pd-cmp-label,
+:root[data-theme='dark'] .pd-ikey {
+  color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .pd-ex-why,
+:root[data-theme='dark'] .pd-ikey {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+:root[data-theme='dark'] .pd-ex-p {
+  color: #e2e8f0;
+}
+
+/* 设置页自己的六件套 */
+:root[data-theme='dark'] .st-root {
+  --st-ink: #f8fafc;
+  --st-deep: #3b82f6;
+  --st-paper: #0f172a;
+  --st-line: rgba(255, 255, 255, 0.1);
+  --st-muted: rgba(255, 255, 255, 0.62);
+  --st-faint: rgba(255, 255, 255, 0.42);
+  --st-ok: #4ade80;
+  --st-warn: #fbbf24;
+
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+:root[data-theme='dark'] .st-chipset,
+:root[data-theme='dark'] .st-kv-item,
+:root[data-theme='dark'] .st-card {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme='dark'] .st-select {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f8fafc;
+}
+
+/* 设置页里所有输入框通吃 */
+:root[data-theme='dark'] .st-root input,
+:root[data-theme='dark'] .st-root select,
+:root[data-theme='dark'] .st-root textarea,
+:root[data-theme='dark'] .st-hand-field,
+:root[data-theme='dark'] .st-path {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f8fafc;
+}
+
+:root[data-theme='dark'] .st-path-input {
+  background: transparent;
+  color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .st-link,
+:root[data-theme='dark'] .st-kv-val,
+:root[data-theme='dark'] .st-tail {
+  color: #93c5fd;
+}
+
+:root[data-theme='dark'] .st-kv-val,
+:root[data-theme='dark'] .st-tail {
+  color: #e2e8f0;
+}

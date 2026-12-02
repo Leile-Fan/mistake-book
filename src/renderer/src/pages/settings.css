@@ -1,0 +1,859 @@
+/* ============================================================
+   设置（家长端）
+   ============================================================ */
+
+.st-root {
+  --st-ink: #16332f;
+  --st-deep: #16403c;
+  --st-paper: #f5f2ea;
+  --st-line: #ebe6dc;
+  --st-muted: #6f7c78;
+  --st-faint: #9aa5a1;
+  --st-ok: #2e7d5b;
+  --st-warn: #b06e22;
+  --st-bad: #b34a36;
+
+  display: flex;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  background: var(--st-paper);
+  font-family: "PingFang SC", "Hiragino Sans GB", sans-serif;
+  color: var(--st-ink);
+}
+
+.st-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 40px 24px;
+  position: relative;
+}
+
+.st-loading {
+  margin: auto;
+  font-size: 15px;
+  color: var(--st-faint);
+}
+
+.st-head {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.st-title {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.st-sub {
+  margin-left: 18px;
+  font-size: 14px;
+  color: var(--st-faint);
+}
+
+.st-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.st-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.st-body::-webkit-scrollbar-thumb {
+  background: #ded8ca;
+  border-radius: 4px;
+}
+
+/* ------------------------------ 卡片 ------------------------------ */
+
+.st-card {
+  flex-shrink: 0;
+  background: #fff;
+  border: 1px solid var(--st-line);
+  border-radius: 18px;
+  padding: 18px 24px 20px;
+}
+
+.st-card--dev {
+  background: #fbfaf6;
+}
+
+.st-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.st-card-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.st-card-desc {
+  font-size: 12px;
+  color: var(--st-faint);
+}
+
+.st-card-acts {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* 状态徽章 */
+.st-badge {
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.st-badge.is-ok {
+  background: #e6f2ec;
+  color: var(--st-ok);
+}
+
+.st-badge.is-warn {
+  background: #fbf0e2;
+  color: var(--st-warn);
+}
+
+.st-badge.is-bad {
+  background: #fbeae7;
+  color: var(--st-bad);
+}
+
+/* ------------------------------ 按钮 ------------------------------ */
+
+.st-btn {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 9px;
+  border: 1px solid #e0dacc;
+  background: #fff;
+  color: #4a5a55;
+  font-family: inherit;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.st-btn:hover:not(:disabled) {
+  background: #fdfcf9;
+}
+
+.st-btn--dark {
+  background: var(--st-deep);
+  border-color: var(--st-deep);
+  color: #fff;
+  font-weight: 500;
+}
+
+.st-btn--dark:hover:not(:disabled) {
+  background: #1d514a;
+}
+
+.st-btn--sm {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+.st-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.st-mini {
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid #e0dacc;
+  background: #fff;
+  color: #6f7c78;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.st-mini:hover:not(:disabled) {
+  background: #fdfcf9;
+}
+
+.st-mini--dark {
+  background: var(--st-deep);
+  border-color: var(--st-deep);
+  color: #fff;
+  font-weight: 500;
+}
+
+.st-mini--danger {
+  color: var(--st-bad);
+  border-color: #f0d5cf;
+}
+
+.st-mini:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.st-link {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: #1d514a;
+  font-family: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+  margin-left: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.st-link:disabled {
+  color: var(--st-faint);
+  cursor: default;
+  text-decoration: none;
+}
+
+/* ------------------------------ 表单 ------------------------------ */
+
+.st-select,
+.st-input {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid #e0dacc;
+  background: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  color: #2b3a36;
+  outline: none;
+}
+
+.st-select:focus,
+.st-input:focus {
+  border-color: var(--st-deep);
+  box-shadow: 0 0 0 3px rgba(22, 64, 60, 0.1);
+}
+
+.st-select--sm,
+.st-input--sm {
+  height: 30px;
+  font-size: 12px;
+}
+
+/* ------------------------------ AI 服务 ------------------------------ */
+
+.st-kv {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* 模型名比较长，两列一行比四列一行读得清 */
+.st-kv-item {
+  flex: 1 1 calc(50% - 6px);
+  min-width: 0;
+  border-radius: 12px;
+  background: #faf8f2;
+  border: 1px solid #f0ede5;
+  padding: 10px 14px;
+}
+
+.st-kv-item.is-editing {
+  background: #fdfcf9;
+  border-color: #d9d3c5;
+}
+
+
+.st-kv-label {
+  font-size: 11px;
+  color: var(--st-faint);
+  white-space: nowrap;
+}
+
+.st-kv-val {
+  margin-top: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #2b3a36;
+  display: flex;
+  align-items: center;
+  min-height: 26px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.st-kv-item .st-select {
+  margin-top: 5px;
+  width: 100%;
+  height: 30px;
+  font-size: 12px;
+}
+
+.st-mask {
+  color: #b5aea1;
+  letter-spacing: 1px;
+}
+
+.st-tail {
+  margin-left: 2px;
+  font-family: "SF Mono", Menlo, monospace;
+  font-size: 12px;
+}
+
+.st-key-edit {
+  margin-top: 5px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.st-key-edit .st-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.st-warn-row {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--st-warn);
+}
+
+.st-foot-row {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.st-note {
+  font-size: 12px;
+  color: var(--st-faint);
+  line-height: 1.5;
+}
+
+.st-foot-row .st-link {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* ------------------------------ 数据目录 ------------------------------ */
+
+.st-path-row {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.st-path {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  border-radius: 12px;
+  background: #faf8f2;
+  border: 1px solid #f0ede5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+}
+
+.st-path:focus-within {
+  border-color: var(--st-deep);
+  background: #fff;
+}
+
+.st-path-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-family: "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  color: #2b3a36;
+  outline: none;
+}
+
+.st-note-row {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--st-faint);
+}
+
+.st-note-row--plain {
+  margin-top: 12px;
+}
+
+/* ------------------------------ 孩子 ------------------------------ */
+
+.st-kids {
+  margin-top: 14px;
+  display: flex;
+  gap: 12px;
+}
+
+.st-kid {
+  flex: 1;
+  min-width: 0;
+  border-radius: 14px;
+  border: 1px solid #f0ede5;
+  background: #faf8f2;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.st-kid--editing {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  background: #fdfcf9;
+  border-color: #d9d3c5;
+}
+
+.st-kid-av {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e8a33d;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.st-kid-av.is-alt {
+  background: #5e8f7e;
+}
+
+.st-kid-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.st-kid-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.st-kid-meta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #8a8378;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.st-kid-form {
+  display: flex;
+  gap: 10px;
+}
+
+.st-field {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.st-field > span {
+  font-size: 11px;
+  color: var(--st-faint);
+}
+
+.st-field .st-input,
+.st-field .st-select {
+  width: 100%;
+}
+
+.st-kid-acts {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* ------------------------------ 打印 ------------------------------ */
+
+.st-chips {
+  margin-top: 14px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.st-chip-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.st-chip-label {
+  font-size: 12px;
+  color: var(--st-faint);
+  white-space: nowrap;
+}
+
+.st-chipset {
+  display: flex;
+  background: #f5f2ea;
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.st-chip {
+  height: 30px;
+  padding: 0 13px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #6f7c78;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.st-chip:hover {
+  color: #3a4a46;
+}
+
+.st-chip.is-on {
+  background: #fff;
+  color: var(--st-ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(30, 40, 35, 0.06);
+}
+
+/* ------------------------------ 调试 ------------------------------ */
+
+.st-dev-row {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.st-dev-info {
+  margin-left: auto;
+  font-size: 11px;
+  color: #b5aea1;
+}
+
+/* ------------------------------ toast ------------------------------ */
+
+.st-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  padding: 10px 20px;
+  border-radius: 12px;
+  background: rgba(22, 64, 60, 0.94);
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(30, 40, 35, 0.18);
+  animation: st-toast-in 0.18s ease;
+}
+
+@keyframes st-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* ---------------------- 拍照解题辅导（阿里云 EduTutor） ---------------------- */
+
+.st-edu-keys {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 14px;
+  border-radius: 14px;
+  background: #faf9f5;
+  border: 1px solid #eeeae0;
+}
+
+.st-kv-row {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.st-kv-key {
+  width: 132px;
+  flex-shrink: 0;
+  color: #6f7c78;
+  font-size: 12.5px;
+}
+
+.st-kv-row .st-kv-val {
+  flex: 1;
+  min-width: 0;
+  color: #2b3a36;
+  font-variant-numeric: tabular-nums;
+}
+
+.st-edu-inputs {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.st-edu-inputs .st-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.st-btn-primary {
+  height: 38px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 11px;
+  background: #16403c;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.st-btn-primary:hover {
+  background: #1d514a;
+}
+
+.st-edu-ws {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.st-edu-ws .st-input {
+  flex: 1;
+}
+
+.st-edu-toggle {
+  margin-top: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13px;
+  color: #3f5a52;
+  cursor: pointer;
+  line-height: 1.5;
+}
+
+.st-edu-toggle input {
+  margin-top: 3px;
+  accent-color: #16403c;
+}
+
+.st-edu-toggle em {
+  font-style: normal;
+  font-size: 12px;
+  color: #a8b1ad;
+}
+
+/* 模型名改成可填可选：服务商出新模型时不用等代码更新 */
+.st-select--input {
+  width: 100%;
+  cursor: text;
+}
+
+.st-select--input::placeholder {
+  color: #b3bbb6;
+}
+
+/* 嵌在家长工作台里：没有自带侧栏，只占右边这块 */
+.st-root--emb {
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+}
+
+/* 说明行里夹长路径时，让路径自己折行，别把前面的字挤成两行 */
+.st-note-row {
+  align-items: flex-start;
+}
+
+.st-note-row > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.st-note-row code {
+  word-break: break-all;
+  font-size: 11.5px;
+  color: var(--st-muted);
+}
+
+/* ------------------------------ 手写字体 ------------------------------ */
+
+.st-hand-grid {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.st-hand-field {
+  flex: 1 1 calc(33.333% - 8px);
+  min-width: 180px;
+  border-radius: 12px;
+  background: #faf8f2;
+  border: 1px solid #f0ede5;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.st-hand-field .st-input {
+  width: 100%;
+}
+
+.st-hand-range {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+}
+
+.st-hand-range input[type="range"] {
+  flex: 1;
+  accent-color: var(--st-deep);
+}
+
+.st-hand-val {
+  width: 42px;
+  text-align: right;
+  font-size: 12px;
+  color: #6f7c78;
+}
+
+.st-hand-seg {
+  display: flex;
+  gap: 6px;
+}
+
+.st-hand-seg-btn {
+  flex: 1;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid #e0dacc;
+  background: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  color: #4a5a55;
+  cursor: pointer;
+}
+
+.st-hand-seg-btn:hover {
+  background: #fdfcf9;
+}
+
+.st-hand-seg-btn.is-on {
+  background: var(--st-deep);
+  border-color: var(--st-deep);
+  color: #fff;
+}
+
+.st-hand-preview {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px dashed #ddd6c8;
+  background: #fdfcf8;
+}
+
+.st-hand-preview-label {
+  font-size: 11px;
+  color: var(--st-faint);
+}
+
+.st-hand-preview-text {
+  margin-top: 6px;
+  line-height: 1.8;
+  color: #253a33;
+}
+
+.st-hand-preview-no {
+  color: #2e7d5b;
+}
+
+/* 打印机信息 —— 只读展示，不对打印机做任何配置 */
+.st-printer-row {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #faf8f3;
+  border: 1px solid #f0ece2;
+}
+
+.st-printer-text {
+  flex: 1;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #6f7c78;
+}
+
+/* 调试卡：开着的开关 */
+.st-btn.is-on {
+  background: #16403c;
+  border-color: #16403c;
+  color: #fff;
+}
+
+:root[data-theme='dark'] .st-btn.is-on {
+  background: #3b82f6;
+  border-color: #3b82f6;
+}

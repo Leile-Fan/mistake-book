@@ -1,0 +1,175 @@
+/* ============================================================
+   核对提交完的结果页
+   一道题都没收下的时候也要能看 —— 别让孩子以为自己搞砸了
+   ============================================================ */
+
+.cd-root {
+  --cd-deep: #16403c;
+
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f2ea;
+  font-family: "PingFang SC", "Hiragino Sans GB", sans-serif;
+  color: #16332f;
+}
+
+.cd-card {
+  width: 460px;
+  max-width: calc(100% - 48px);
+  padding: 44px 40px 32px;
+  background: #fff;
+  border: 1px solid #ebe6dc;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* 打钩 / 感叹号那个圆 */
+.cd-mark {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: cd-pop 0.42s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.cd-mark.is-ok {
+  background: #2e7d5b;
+  box-shadow: 0 6px 18px rgba(46, 125, 91, 0.28);
+}
+
+.cd-mark.is-warn {
+  background: #c4703f;
+  box-shadow: 0 6px 18px rgba(196, 112, 63, 0.26);
+}
+
+/* 主动丢弃 —— 不表扬也不报警，中性的灰绿 */
+.cd-mark.is-neutral {
+  background: #7d8f89;
+  box-shadow: 0 6px 18px rgba(125, 143, 137, 0.24);
+}
+
+@keyframes cd-pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.cd-title {
+  margin-top: 22px;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--cd-deep);
+  letter-spacing: -0.4px;
+}
+
+.cd-sub {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: #6f7c78;
+}
+
+/* 复审 / 失败的小提示 */
+.cd-notes {
+  margin-top: 20px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cd-note {
+  padding: 10px 14px;
+  border-radius: 11px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.cd-note.is-warm {
+  background: #fbf0e2;
+  color: #8a5a1e;
+}
+
+.cd-note.is-bad {
+  background: #fbf1ee;
+  color: #a14430;
+}
+
+.cd-actions {
+  margin-top: 28px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cd-btn {
+  height: 48px;
+  padding: 0 20px;
+  border: 1px solid #e0dbd0;
+  border-radius: 14px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #3a4a46;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.cd-btn:hover {
+  border-color: #cfd9d3;
+  background: #fafbfa;
+}
+
+.cd-btn.is-main {
+  height: 52px;
+  background: var(--cd-deep);
+  border-color: var(--cd-deep);
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+.cd-btn.is-main span {
+  color: #fff;
+}
+
+.cd-btn.is-main:hover {
+  background: #1b4f4a;
+  border-color: #1b4f4a;
+}
+
+.cd-row {
+  display: flex;
+  gap: 10px;
+}
+
+.cd-row .cd-btn {
+  flex: 1;
+}
+
+.cd-foot {
+  margin-top: 18px;
+  font-size: 11.5px;
+  color: #a8b1ad;
+}

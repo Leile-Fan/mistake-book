@@ -1,0 +1,168 @@
+/* ============================================================
+   家长端侧栏
+   ============================================================ */
+
+.ps-root {
+  width: 264px;
+  flex-shrink: 0;
+  height: 100%;
+  background: #16403c;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 18px;
+  font-family: "PingFang SC", "Hiragino Sans GB", sans-serif;
+}
+
+.ps-brand {
+  display: flex;
+  align-items: center;
+  padding: 6px 10px 0;
+}
+
+.ps-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ps-name {
+  margin-left: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.3px;
+}
+
+.ps-sub {
+  margin-left: 12px;
+  margin-top: 3px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.5px;
+}
+
+.ps-nav {
+  margin-top: 38px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ps-item {
+  position: relative;
+  height: 46px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.ps-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.ps-item.is-active {
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.ps-icon {
+  flex-shrink: 0;
+}
+
+.ps-label {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.ps-item.is-active .ps-label {
+  color: #fff;
+  font-weight: 500;
+}
+
+.ps-badge {
+  margin-left: auto;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: #fff;
+  color: #16403c;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ps-foot {
+  margin-top: auto;
+}
+
+.ps-student {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ps-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #e8a33d;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ps-student-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.ps-student-grade {
+  margin-top: 2px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.ps-caret {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.ps-exit {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.38);
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.ps-exit:hover {
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.05);
+}

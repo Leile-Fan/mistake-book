@@ -1,0 +1,39 @@
+{
+  "name": "mistake-book",
+  "version": "0.1.0",
+  "description": "我的错题本 — 孩子错题复盘系统",
+  "main": "./out/main/index.js",
+  "author": "fanleile",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "electron-vite dev --watch",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.web.json && tsc --noEmit -p tsconfig.node.json",
+    "p0": "electron-vite build && electron-vite preview"
+  },
+  "dependencies": {
+    "chokidar": "^6.0.0",
+    "electron-store": "^12.0.0",
+    "gray-matter": "^4.0.3",
+    "katex": "^0.16.25",
+    "pdfjs-dist": "^6.5.438",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.7",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "@vitejs/plugin-react": "^5.1.1",
+    "electron": "^44.0.0",
+    "electron-builder": "^26.0.12",
+    "electron-vite": "^5.0.0",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1",
+    "sharp": "^0.35.5",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.6"
+  }
+}

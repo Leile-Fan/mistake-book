@@ -1,0 +1,162 @@
+/* ============================================================
+   讲解正文排版
+   ------------------------------------------------------------
+   原则：一屏尽量多显示内容，同时靠「颜色 + 字号 + 粗细」分层，
+   让「标题 / 小标题 / 标签 / 正文 / 公式」一眼能分出来。
+   ============================================================ */
+
+.ta-root {
+  font-family: var(--hand-font);
+  font-size: calc(var(--hand-size) - 0.5px);
+  font-weight: var(--hand-weight);
+  /* 1.9 → 1.45：一屏能多看小半页 */
+  line-height: 1.45;
+  color: #22302c;
+}
+
+/* ---------- 一级标题：只靠颜色和粗细，不画竖条 ---------- */
+
+.ta-h {
+  margin: 18px 0 7px;
+  font-family: 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1d6b47;
+  letter-spacing: 0.2px;
+  line-height: 1.4;
+}
+
+.ta-h:first-child {
+  margin-top: 0;
+}
+
+/* ---------- 二级标题：类型 1 / 第一步 ---------- */
+
+.ta-h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 14px 0 6px;
+  font-family: 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2e7d5b;
+  line-height: 1.5;
+}
+
+.ta-h2-no {
+  flex-shrink: 0;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: #e7f4ec;
+  color: #1d6b47;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+/* ---------- 正文 ---------- */
+
+.ta-p {
+  margin: 0 0 7px;
+}
+
+/* 带标签的段落：标签 + 内容 */
+.ta-p--tag {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+/* 关键行整行加淡底 —— 答案、注意这两类最需要被一眼看到 */
+.ta-p--ans {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #f0f7f3;
+}
+
+.ta-p--warn {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #fdf3f1;
+}
+
+.ta-tag {
+  flex-shrink: 0;
+  padding: 1px 8px;
+  border-radius: 6px;
+  font-family: 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+
+.ta-tag--know {
+  background: #e8f0fa;
+  color: #2b6cb0;
+}
+
+.ta-tag--think {
+  background: #e7f4ec;
+  color: #1d7a3e;
+}
+
+.ta-tag--eg {
+  background: #fdf1e3;
+  color: #b5761d;
+}
+
+.ta-tag--ans {
+  background: #dfeee6;
+  color: #14532d;
+}
+
+.ta-tag--warn {
+  background: #fbeae7;
+  color: #b34a36;
+}
+
+.ta-tag--method {
+  background: #efecf8;
+  color: #5b4b9a;
+}
+
+/* ---------- 列表 ---------- */
+
+.ta-list {
+  margin: 0 0 9px;
+  padding-left: 20px;
+}
+
+.ta-list li {
+  margin-bottom: 4px;
+}
+
+.ta-list li::marker {
+  color: #7fa695;
+}
+
+/* ---------- 公式块 ---------- */
+
+.ta-formula {
+  margin: 8px 0 11px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #faf9f5;
+  border: 1px solid #efebe1;
+  overflow-x: auto;
+}
+
+/* ---------- 强调 ---------- */
+
+.ta-root strong {
+  color: #14532d;
+  font-weight: 600;
+}
+
+/* KaTeX 在这套字号下更贴合正文 */
+.ta-root .katex {
+  font-size: 1.02em;
+}

@@ -1,0 +1,271 @@
+/* ============================================================
+   文字录题浮层（说出来 / 打出来）
+   ============================================================ */
+
+.tq-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(24, 36, 32, 0.42);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: tq-fade 0.14s ease;
+}
+
+@keyframes tq-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes tq-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+}
+
+.tq-card {
+  width: 560px;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: auto;
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 24px 64px rgba(20, 40, 34, 0.24);
+  padding: 22px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-family: "PingFang SC", "Hiragino Sans GB", sans-serif;
+  color: #16332f;
+  animation: tq-rise 0.17s ease;
+}
+
+/* ------------------------------ 头部 ------------------------------ */
+
+.tq-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.tq-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: #e9f0ee;
+  color: #1d514a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tq-icon.is-voice {
+  background: #e6f2ec;
+  color: #2e7d5b;
+}
+
+.tq-titles {
+  flex: 1;
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.tq-title {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.tq-sub {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: #8a9691;
+}
+
+.tq-close {
+  width: 32px;
+  height: 32px;
+  margin: -2px -6px 0 0;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #8a9691;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tq-close:hover {
+  background: #f3f1ea;
+  color: #4a5a55;
+}
+
+/* ------------------------------ 听写提示 ------------------------------ */
+
+.tq-tip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: #f4f8f5;
+  border: 1px solid #e3efe8;
+  font-size: 12.5px;
+  color: #4a6a5e;
+  line-height: 1.5;
+}
+
+.tq-tip-key {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 7px;
+  background: #fff;
+  border: 1px solid #d9e6de;
+  font-size: 12px;
+  font-weight: 600;
+  color: #2e7d5b;
+}
+
+/* ------------------------------ 科目 ------------------------------ */
+
+.tq-subjects {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.tq-chip {
+  height: 32px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1px solid #e6e1d6;
+  background: #fff;
+  color: #5d6b66;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.tq-chip:hover {
+  background: #faf8f2;
+}
+
+.tq-chip.is-on {
+  border-color: #16403c;
+  background: #16403c;
+  color: #fff;
+  font-weight: 500;
+}
+
+/* ------------------------------ 输入 ------------------------------ */
+
+.tq-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.tq-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #4a5a55;
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.tq-label em {
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: #a8b1ad;
+}
+
+.tq-area {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #e6e1d6;
+  border-radius: 13px;
+  background: #fdfcf9;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #16332f;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.tq-area:focus {
+  border-color: #1d514a;
+  background: #fff;
+}
+
+.tq-area::placeholder {
+  color: #b3bbb6;
+}
+
+.tq-area--short {
+  min-height: 58px;
+}
+
+/* ------------------------------ 底部 ------------------------------ */
+
+.tq-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.tq-foot-hint {
+  margin-right: auto;
+  font-size: 11.5px;
+  color: #b3bbb6;
+}
+
+.tq-btn-ghost {
+  height: 42px;
+  padding: 0 20px;
+  border: 1px solid #e0dacc;
+  border-radius: 13px;
+  background: #fff;
+  color: #5d6b66;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tq-btn-ghost:hover {
+  background: #faf8f2;
+}
+
+.tq-btn-main {
+  height: 42px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 13px;
+  background: #16403c;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tq-btn-main:hover {
+  background: #1d514a;
+}
+
+.tq-btn-main:disabled {
+  background: #c9d2ce;
+  cursor: not-allowed;
+}

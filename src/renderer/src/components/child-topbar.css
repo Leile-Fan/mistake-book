@@ -1,0 +1,270 @@
+/* ============================================================
+   孩子端统一顶栏
+   左边「我在哪」，右边三件事：换孩子 / 收件箱 / 家长模式
+   ============================================================ */
+
+.ctb-top {
+  height: 62px;
+  /* 左右留白由顶栏自己负责 —— 各页面根容器不用再操心了 */
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  color: var(--th-text);
+}
+
+.ctb-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--th-logo-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ctb-brand {
+  margin-left: 11px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--th-brand);
+  white-space: nowrap;
+}
+
+/* 返回按钮 */
+.ctb-back {
+  margin-left: 18px;
+  height: 38px;
+  padding: 0 14px 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--th-pill-border);
+  background: var(--th-pill);
+  box-shadow: var(--th-pill-shadow);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: var(--th-pill-text);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--th-smooth);
+}
+
+.ctb-back:hover {
+  transform: translateY(-1px);
+}
+
+/* ------------------------------ 右侧三个胶囊 ------------------------------ */
+
+.ctb-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.ctb-pill {
+  height: 42px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: var(--th-pill);
+  border: 1px solid var(--th-pill-border);
+  box-shadow: var(--th-pill-shadow);
+  color: var(--th-pill-text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: var(--th-smooth);
+  white-space: nowrap;
+  backdrop-filter: blur(20px);
+}
+
+.ctb-pill:hover {
+  transform: translateY(-1px);
+}
+
+/* 圆形图标按钮（主题切换） */
+.ctb-theme {
+  width: 42px;
+  padding: 0;
+  justify-content: center;
+}
+
+.ctb-pill.has-new {
+  border-color: #cfe0d6;
+  background: #f6fbf8;
+  color: #1d514a;
+}
+
+.ctb-badge {
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #c4703f;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 孩子切换那块 */
+.ctb-who-wrap {
+  position: relative;
+}
+
+.ctb-who {
+  padding: 0 12px 0 6px;
+  gap: 9px;
+}
+
+.ctb-av {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #d98a3d;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ctb-av.is-alt {
+  background: #4f8a7d;
+}
+
+.ctb-who-name {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--th-text);
+}
+
+.ctb-caret {
+  transition: transform 0.15s ease;
+}
+
+.ctb-who.is-open .ctb-caret {
+  transform: rotate(180deg);
+}
+
+/* 切换菜单 */
+.ctb-switch {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 40;
+  width: 250px;
+  padding: 10px;
+  border-radius: 18px;
+  background: var(--th-card);
+  border: 1px solid var(--th-card-border);
+  box-shadow: 0 14px 40px rgba(20, 35, 28, 0.15);
+  backdrop-filter: blur(24px);
+}
+
+.ctb-switch-title {
+  padding: 4px 10px 8px;
+  font-size: 11.5px;
+  color: #9aa5a1;
+}
+
+.ctb-switch-item {
+  width: 100%;
+  padding: 9px 10px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ctb-switch-item:hover {
+  background: rgba(120, 130, 125, 0.1);
+}
+
+.ctb-switch-item.is-active {
+  background: #f1f7f3;
+}
+
+.ctb-switch-av {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #d98a3d;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ctb-switch-av.is-alt {
+  background: #4f8a7d;
+}
+
+.ctb-switch-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ctb-switch-name {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--th-text);
+}
+
+.ctb-switch-meta {
+  font-size: 11.5px;
+  color: #9aa5a1;
+}
+
+.ctb-switch-foot {
+  margin-top: 6px;
+  padding: 9px 10px 2px;
+  border-top: 1px solid #f2efe7;
+  font-size: 11px;
+  color: #9aa5a1;
+}
+
+/* ------------------------------ 窄窗口 ------------------------------ */
+
+@media (max-width: 1180px) {
+  .ctb-top {
+    padding: 0 28px;
+  }
+}
+
+@media (max-width: 860px) {
+  .ctb-pill span:not(.ctb-badge):not(.ctb-who-name):not(.ctb-av) {
+    display: none;
+  }
+
+  .ctb-pill {
+    padding: 0 12px;
+  }
+
+  .ctb-brand {
+    display: none;
+  }
+}

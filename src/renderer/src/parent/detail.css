@@ -1,0 +1,487 @@
+/* ============================================================
+   家长端 · 错题详情
+   ============================================================ */
+
+.pd-root {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pd-back {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--pw-muted);
+  cursor: pointer;
+  padding: 4px 2px;
+}
+
+.pd-back:hover {
+  color: var(--pw-ink);
+}
+
+.pd-crumb {
+  font-size: 14px;
+  color: var(--pw-faint);
+}
+
+.pd-crumb b {
+  color: var(--pw-ink);
+  font-weight: 500;
+}
+
+/* 基础 .pg-body 是竖排，这里要横排 —— 提高特异性压过它 */
+.pg-body.pd-body {
+  flex-direction: row;
+  gap: 18px;
+  padding-bottom: 20px;
+}
+
+/* ------------------------------ 左列 ------------------------------ */
+
+.pd-left {
+  width: 330px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+
+.pd-imgcard {
+  background: #fff;
+  border: 1px solid var(--pw-line);
+  border-radius: 18px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.pd-imghead {
+  font-size: 12px;
+  color: var(--pw-faint);
+  padding: 2px 2px 8px;
+  flex-shrink: 0;
+}
+
+.pd-shot {
+  height: 296px;
+  border-radius: 10px;
+  background: #fcfbf7;
+  border: 1px solid #efebe1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 6px;
+}
+
+.pd-shot img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 5px;
+}
+
+.pd-noimg {
+  font-size: 12.5px;
+  color: var(--pw-faint);
+}
+
+.pd-info {
+  flex-shrink: 0;
+  padding: 18px 20px;
+}
+
+.pd-irow {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  align-items: flex-start;
+}
+
+.pd-ikey {
+  width: 48px;
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--pw-faint);
+  padding-top: 2px;
+}
+
+.pd-ival {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  color: #3a4a46;
+  line-height: 1.6;
+}
+
+/* ------------------------------ 右列 ------------------------------ */
+
+.pd-right {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 4px;
+}
+
+.pd-right::-webkit-scrollbar {
+  width: 8px;
+}
+
+.pd-right::-webkit-scrollbar-thumb {
+  background: #ded9cd;
+  border-radius: 4px;
+}
+
+.pd-titlerow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.pd-next {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--pw-muted);
+}
+
+.pd-stem-card {
+  flex-shrink: 0;
+  padding: 20px 24px;
+}
+
+.pd-stem {
+  margin-top: 12px;
+  font-size: 16.5px;
+  line-height: 1.75;
+  color: #22302c;
+}
+
+.pd-option {
+  margin-top: 6px;
+  font-size: 15px;
+  color: #2b3a36;
+}
+
+.pd-input {
+  width: 100%;
+  margin-top: 10px;
+  border: 1px solid #e0dacc;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #22302c;
+  background: #fdfcf9;
+  outline: none;
+  resize: vertical;
+}
+
+.pd-input:focus {
+  border-color: #9fbdb0;
+  background: #fff;
+}
+
+.pd-input--sm {
+  margin-top: 6px;
+  font-family: var(--hand-font);
+  font-size: calc(var(--hand-size) - 0.5px);
+  font-weight: var(--hand-weight);
+  padding: 8px 10px;
+}
+
+.pd-ansrow {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.pd-ans {
+  flex: 1;
+  min-width: 0;
+  border-radius: 12px;
+  padding: 12px 15px;
+}
+
+.pd-ans--bad {
+  background: #fbf1ee;
+  border: 1px solid #f3dcd6;
+}
+
+.pd-ans--good {
+  background: #f1f7f3;
+  border: 1px solid #dcede2;
+}
+
+.pd-anslabel {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.pd-ans--bad .pd-anslabel {
+  color: var(--pw-bad);
+}
+
+.pd-ans--good .pd-anslabel {
+  color: var(--pw-ok);
+}
+
+.pd-anstext {
+  margin-top: 7px;
+  font-family: var(--hand-font);
+  font-size: calc(var(--hand-size) - 1px);
+  font-weight: var(--hand-weight);
+  line-height: 1.7;
+  color: #3a3a3a;
+  white-space: pre-wrap;
+}
+
+.pd-editrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+/* 路径对比 */
+.pd-compare {
+  flex-shrink: 0;
+  padding: 20px 24px;
+}
+
+.pd-cmp-head {
+  display: flex;
+  align-items: center;
+}
+
+.pd-cmp-note {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--pw-faint);
+}
+
+.pd-cmp-cols {
+  margin-top: 14px;
+  display: flex;
+  gap: 12px;
+}
+
+.pd-cmp-col {
+  flex: 1;
+  border-radius: 13px;
+  padding: 14px 16px;
+}
+
+.pd-cmp--bad {
+  background: #fbf1ee;
+  border: 1px solid #f3dcd6;
+}
+
+.pd-cmp--good {
+  background: #f1f7f3;
+  border: 1px solid #dcede2;
+}
+
+.pd-cmp-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.pd-cmp--bad .pd-cmp-label {
+  color: var(--pw-bad);
+}
+
+.pd-cmp--good .pd-cmp-label {
+  color: var(--pw-ok);
+}
+
+.pd-cmp-step {
+  margin-top: 9px;
+  display: flex;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #4a4a4a;
+}
+
+.pd-cmp-num {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  font-size: 10.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pd-cmp-num.is-bad {
+  background: #f3dcd6;
+  color: var(--pw-bad);
+}
+
+.pd-cmp-num.is-good {
+  background: #dcede2;
+  color: var(--pw-ok);
+}
+
+.pd-fork {
+  margin-top: 12px;
+  border-radius: 10px;
+  background: #fbf3dc;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #8a6420;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* 步骤 + 思路 */
+.pd-explain {
+  display: flex;
+  gap: 22px;
+  flex-shrink: 0;
+  padding: 20px 24px;
+}
+
+.pd-ex-col {
+  flex: 1;
+  min-width: 0;
+}
+
+.pd-ex-col + .pd-ex-col {
+  border-left: 1px solid #f0ede5;
+  padding-left: 22px;
+}
+
+.pd-ex-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pw-faint);
+  letter-spacing: 0.6px;
+}
+
+.pd-ex-step {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #3a4a46;
+}
+
+.pd-ex-num {
+  color: #1d514a;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.pd-ex-text {
+  min-width: 0;
+}
+
+.pd-ex-why {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--pw-faint);
+  line-height: 1.5;
+}
+
+.pd-ex-p {
+  margin-top: 10px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #3a4a46;
+}
+
+.pd-ex-extend {
+  color: #8a8378;
+}
+
+/* 复习记录 */
+.pd-revlog {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex-shrink: 0;
+  padding: 16px 22px;
+}
+
+.pd-rl-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pw-faint);
+  letter-spacing: 0.6px;
+  width: 60px;
+  flex-shrink: 0;
+  padding-top: 3px;
+}
+
+.pd-rl-items {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pd-rl-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--pw-muted);
+}
+
+.pd-rl-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c9c3b6;
+  flex-shrink: 0;
+}
+
+.pd-rl-dot.is-ok {
+  background: #2e7d5b;
+}
+
+.pd-rl-dot.is-bad {
+  background: #d9694f;
+}
+
+.pd-rl-empty {
+  font-size: 12.5px;
+  color: var(--pw-faint);
+}
+
+.pd-rl-next {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--pw-muted);
+  flex-shrink: 0;
+}
+
+.pd-rl-next b {
+  color: var(--pw-ink);
+}

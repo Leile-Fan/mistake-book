@@ -1,0 +1,255 @@
+/* ============================================================
+   摄像头测试浮层
+   ============================================================ */
+
+.ct-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(17, 28, 25, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease;
+  font-family: "PingFang SC", "Hiragino Sans GB", sans-serif;
+}
+
+.ct-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ct-card {
+  width: min(680px, 86vw);
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(17, 28, 25, 0.35);
+  transform: translateY(8px);
+  transition: transform 0.16s ease;
+}
+
+.ct-backdrop.is-open .ct-card {
+  transform: translateY(0);
+}
+
+.ct-head {
+  height: 56px;
+  padding: 0 16px 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #f0ede5;
+}
+
+.ct-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #16332f;
+}
+
+.ct-status {
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ct-status--idle {
+  background: #f3f0e8;
+  color: #8a8378;
+}
+
+.ct-status--requesting {
+  background: #e8f0f7;
+  color: #31668c;
+}
+
+.ct-status--live {
+  background: #e6f2ec;
+  color: #2e7d5b;
+}
+
+.ct-status--error {
+  background: #fbeae7;
+  color: #b34a36;
+}
+
+.ct-close {
+  margin-left: auto;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 9px;
+  background: #f5f2ea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ct-close:hover {
+  background: #ece8de;
+}
+
+/* 设备选择条 */
+.ct-devbar {
+  height: 48px;
+  padding: 0 16px 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #f5f2ea;
+  background: #fbfaf6;
+}
+
+.ct-devlabel {
+  font-size: 11px;
+  color: #9aa5a1;
+  flex-shrink: 0;
+}
+
+.ct-devselect {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid #e0dacc;
+  background: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  color: #3a4a46;
+  outline: none;
+}
+
+.ct-devselect:focus {
+  border-color: #16403c;
+}
+
+.ct-setdefault {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid #16403c;
+  background: #16403c;
+  color: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ct-setdefault:hover:not(:disabled) {
+  background: #1d514a;
+}
+
+.ct-setdefault.is-done {
+  background: #e6f2ec;
+  border-color: #cfe0d6;
+  color: #2e7d5b;
+  cursor: default;
+}
+
+.ct-setdefault:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ct-stage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #111c19;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ct-stage video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /* 前置摄像头默认镜像，拍卷子用后置/外接就不该镜像了，这里保持原样 */
+}
+
+.ct-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(17, 28, 25, 0.82);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+}
+
+.ct-overlay--error {
+  background: rgba(30, 20, 18, 0.9);
+}
+
+.ct-spinner {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+  animation: ct-spin 0.8s linear infinite;
+}
+
+@keyframes ct-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ct-err-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.ct-err-msg {
+  max-width: 80%;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  word-break: break-word;
+}
+
+.ct-err-hint {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.ct-foot {
+  height: 46px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 11.5px;
+  color: #9aa5a1;
+}
+
+.ct-device {
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #6f7c78;
+}
+
+.ct-res {
+  font-variant-numeric: tabular-nums;
+}
+
+.ct-note {
+  margin-left: auto;
+}

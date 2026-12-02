@@ -1,0 +1,460 @@
+/* ============================================================
+   应用外壳（不参与打印）
+   ============================================================ */
+
+/*
+ * 手写字体里的带圈数字（①②③…）画成了很潦草的小圈，
+ * 在答案里几乎认不出是几号 —— 这段 unicode-range 让这些符号改用系统字形，
+ * 中文仍然走手写体。
+ */
+@font-face {
+  font-family: "HandFallback";
+  src: local("PingFangSC-Regular"), local("PingFang SC"), local("Songti SC"), local("STSong");
+  unicode-range: U+2460-24FF, U+2776-2793, U+3251-325F, U+32B1-32BF;
+}
+
+/* 手写字体：答案 / 解析 / 解题思路 / 考点统一用它，和题目区分开。
+   三个变量由设置页「手写字体」控制（App.tsx 写进 documentElement），
+   下面的值只是启动前的兜底。 */
+:root {
+  --hand-font: "HandFallback", "甜度爆表的爱恋", "小张笔记体（原创店铺：做笔记的小张）",
+    "cutez-regular", "PingFang SC", sans-serif;
+  --hand-size: 17px;
+  --hand-weight: 400;
+
+  /* 题目按正式试卷排版：中文宋体、西文 Times New Roman。
+     五号 = 10.5pt ≈ 14px，屏幕上加 1px 补偿。 */
+  --exam-font: "Times New Roman", "Songti SC", "STSong", "SimSun", serif;
+  --exam-size: 15px;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  height: 100vh;
+  background: #f5f5f7;
+}
+
+/* 整页型页面（识别核对 / 今日复核等），不吃 app-body 的居中与留白 */
+.app-review,
+.app-full {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.app-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 24px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid #e0e0e4;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.app-nav__brand {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-right: 16px;
+}
+
+.app-nav__tab {
+  padding: 7px 16px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-family: inherit;
+  color: #555;
+  cursor: pointer;
+}
+
+.app-nav__tab:hover {
+  background: #f0f0f4;
+}
+
+.app-nav__tab--active {
+  background: #2b6cb0;
+  color: #fff;
+}
+
+.app-nav__tab--active:hover {
+  background: #245a94;
+}
+
+.app-nav__spacer {
+  flex: 1;
+}
+
+.app-body {
+  flex: 1;
+  padding: 24px;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ---------- 通用 ---------- */
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  margin-bottom: 16px;
+}
+
+.card__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 4px;
+}
+
+.card__hint {
+  font-size: 12.5px;
+  color: #888;
+  margin: 0 0 16px;
+  line-height: 1.6;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.field__label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #444;
+}
+
+.field__hint {
+  font-size: 11.5px;
+  color: #999;
+}
+
+input[type='text'],
+input[type='password'],
+select {
+  padding: 9px 12px;
+  border: 1px solid #d5d5da;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  background: #fff;
+  color: #222;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #2b6cb0;
+  box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.12);
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn {
+  padding: 9px 18px;
+  border-radius: 8px;
+  border: 1px solid #d5d5da;
+  background: #fff;
+  font-size: 13px;
+  font-family: inherit;
+  color: #333;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+  background: #f4f4f7;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.btn--primary {
+  background: #2b6cb0;
+  border-color: #2b6cb0;
+  color: #fff;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: #245a94;
+}
+
+.btn--ghost {
+  border-color: transparent;
+  background: transparent;
+  color: #2b6cb0;
+}
+
+/* ---------- 导入 ---------- */
+
+.dropzone {
+  border: 2px dashed #c8c8d0;
+  border-radius: 14px;
+  padding: 48px 24px;
+  text-align: center;
+  color: #888;
+  font-size: 13.5px;
+  transition: all 0.15s;
+  background: #fafafc;
+  cursor: pointer;
+}
+
+.dropzone--over {
+  border-color: #2b6cb0;
+  background: #eef4fb;
+  color: #2b6cb0;
+}
+
+.dropzone__icon {
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+
+.dropzone__sub {
+  font-size: 12px;
+  color: #aaa;
+  margin-top: 8px;
+}
+
+.progress-log {
+  margin-top: 16px;
+  background: #1e1e22;
+  color: #c8e6c9;
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: 'SFMono-Regular', Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.progress-log__line {
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.progress-log__line--err {
+  color: #ef9a9a;
+}
+
+/* ---------- 题库 ---------- */
+
+.q-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #ececf0;
+  margin-bottom: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.q-row:hover {
+  border-color: #c8d8ea;
+  background: #fafcff;
+}
+
+.q-row__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.q-row__stem {
+  font-size: 13.5px;
+  color: #222;
+  line-height: 1.55;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.q-row__meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: #999;
+}
+
+.pill {
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.pill--subject {
+  background: #eef4fb;
+  color: #2b6cb0;
+}
+
+.pill--pending {
+  background: #fdf0e8;
+  color: #b5561d;
+}
+
+.pill--ok {
+  background: #eaf6ee;
+  color: #1d7a3e;
+}
+
+.pill--todo {
+  background: #f0f0f5;
+  color: #666;
+}
+
+.empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: #aaa;
+  font-size: 13.5px;
+}
+
+/* ---------- 打印预览 ---------- */
+
+.preview-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  /* 左右留白跟纸区一个尺度，别贴着窗口边 */
+  padding: 10px 40px;
+  /* 跟下面衬纸的灰同一个色系，不要上面白下面灰两块拼接 */
+  background: rgba(232, 232, 234, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #d8d8dc;
+  font-size: 13px;
+  margin: -24px -24px 24px;
+}
+
+/* ============================================================
+   调试导航：全部页面下拉
+   ============================================================ */
+
+.app-pages-wrap {
+  position: relative;
+  display: flex;
+}
+
+.app-pages-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.app-pages-btn.is-open {
+  background: #f0f0f4;
+}
+
+.app-pages {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 60;
+  width: 520px;
+  background: #fff;
+  border: 1px solid #e6e1d6;
+  border-radius: 16px;
+  box-shadow: 0 18px 48px rgba(20, 35, 28, 0.16);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.app-pages__group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.app-pages__title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #a8a196;
+  letter-spacing: 0.8px;
+}
+
+.app-pages__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.app-pages__item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 7px 13px;
+  border-radius: 9px;
+  border: 1px solid #e4ded1;
+  background: #fdfcf9;
+  font-family: inherit;
+  font-size: 13px;
+  color: #3a4a46;
+  cursor: pointer;
+  text-align: left;
+}
+
+.app-pages__item:hover {
+  border-color: #b9d2c8;
+  background: #f4f8f5;
+}
+
+.app-pages__item.is-current {
+  background: #16403c;
+  border-color: #16403c;
+  color: #fff;
+  font-weight: 600;
+}
+
+.app-pages__item em {
+  font-style: normal;
+  font-size: 10.5px;
+  color: #a8a196;
+}
+
+.app-pages__item.is-current em {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+
+/*
+ * 打印预览：整块画布统一成衬纸的灰，滚到最底也不露别的底色。
+ *
+ * ⚠️ 必须限定在 screen —— Chromium 打印时会把 body / app 的背景色
+ * 一路涂到纸上，解析页下半截那块灰就是这么来的。
+ */
+@media screen {
+  body.is-print-preview,
+  body.is-print-preview .app {
+    background: #e8e8ea;
+  }
+}

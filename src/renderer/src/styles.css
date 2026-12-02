@@ -1,0 +1,697 @@
+@import 'katex/dist/katex.min.css';
+
+/* ============================================================
+   P0 排版原型 · 全局样式
+   目标：屏幕所见 = 打印所得
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* ⚠️ 背景色绝不能挂在 body 上 —— Chromium 打印会把 body 背景涂满整张纸，
+   连 printToPDF 的页边距区都会被染色。灰底交给 .page-wrap。 */
+html,
+body {
+  background: #fff;
+}
+
+body {
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  color: #333;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 工具栏（打印时隐藏） ---------- */
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #d0d0d4;
+  font-size: 13px;
+}
+
+.toolbar__title {
+  font-weight: 600;
+  color: #111;
+}
+
+.toolbar__hint {
+  color: #888;
+  font-size: 12px;
+}
+
+.toolbar__spacer {
+  flex: 1;
+}
+
+.toolbar button {
+  padding: 7px 16px;
+  border-radius: 8px;
+  border: 1px solid #c8c8cc;
+  background: #fff;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.toolbar button:hover {
+  background: #f4f4f6;
+}
+
+.toolbar button.primary {
+  background: #2b6cb0;
+  border-color: #2b6cb0;
+  color: #fff;
+}
+
+.toolbar button.primary:hover {
+  background: #245a94;
+}
+
+.toolbar button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---------- 纸张 ---------- */
+
+.page-wrap {
+  min-height: 100vh;
+  background: #e8e8ea;
+  padding: 24px 0 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+/* ⚠️ 屏幕预览用 min-height 而不是固定 height ——
+   固定高度 + overflow:hidden 会把超出一页的内容直接裁掉，
+   用户看不出「这页放不下」，只看到题少了一半。 */
+.page {
+  position: relative;
+  width: 210mm;
+  min-height: 297mm;
+  height: auto;
+  padding: 15mm 15mm 15mm 25mm; /* 左侧 25mm 装订边 */
+  background: #fff;
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.12),
+    0 8px 24px rgba(0, 0, 0, 0.08);
+  overflow: visible;
+}
+
+/* 内容超出一页时的红条（打印时隐藏） */
+.page.is-overflow {
+  outline: 2px solid #e8503a;
+  outline-offset: -2px;
+}
+
+.page.is-overflow::after {
+  content: '⚠️ 这页超过一张 A4，打印会被截断 —— 少选几道题，或换成一页一题';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 3mm 6mm;
+  background: #e8503a;
+  color: #fff;
+  font-size: 11pt;
+  text-align: center;
+}
+
+/* 屏幕上的装订边标记（打印时消失） */
+.page::before {
+  content: '';
+  position: absolute;
+  left: 25mm;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed #e0c0c0;
+}
+
+/* ---------- 页眉 ---------- */
+
+.sheet-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 2mm;
+  border-bottom: 0.5mm solid #333;
+  margin-bottom: 4mm;
+  font-size: 9pt;
+  color: #666;
+}
+
+.sheet-head__title {
+  font-size: 13pt;
+  font-weight: 700;
+  color: #111;
+}
+
+/* ============================================================
+   纯题卷
+   ============================================================ */
+
+.q-item {
+  margin-bottom: 5mm;
+}
+
+.q-item__no {
+  display: inline-block;
+  min-width: 7mm;
+  font-weight: 700;
+}
+
+.q-item__stem {
+  font-size: 12pt;
+  line-height: 1.65;
+  color: #1a1a1a;
+  /* 小题各占一行，别压成一段 */
+  white-space: pre-wrap;
+}
+
+.q-item__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm 8mm;
+  margin: 2mm 0 0 7mm;
+  font-size: 12pt;
+  line-height: 1.6;
+}
+
+.q-item__meta {
+  margin: 1.5mm 0 0 7mm;
+  font-size: 8pt;
+  color: #999;
+}
+
+.answer-space {
+  margin: 3mm 0 0 7mm;
+  border: 0.2mm dashed #c8c8c8;
+  border-radius: 1mm;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 1.5mm 2.5mm;
+  font-size: 7.5pt;
+  color: #bbb;
+}
+
+/* ============================================================
+   解析页（一页两题，上下分栏）
+   ============================================================ */
+
+/* 密度由 body 上的 class 控制：
+   density-compact  = 一页两题（8pt，省纸）
+   density-comfort  = 一页一题（10.5pt，看得舒服） */
+.a-item {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 紧凑：不设固定高度，内容自然排列；两题装不下时由 Chromium 自动分页
+   （这正是「内容超长自动升为一页一题」的实现方式） */
+/* 一页两题：字号和间距比初版收了一档 ——
+   实测 10pt 时最长的一道解析快 1200px，一页 A4 根本装不下，
+   预览会裁掉半截、打印又要跨页，两头对不上。收到 8.8pt 后都能进一页。 */
+body.density-compact .a-item {
+  font-size: 8.8pt;
+  line-height: 1.4;
+  margin-bottom: 3mm;
+}
+
+body.density-comfort .a-item {
+  height: 252mm;
+  font-size: 11pt;
+}
+
+/* 紧凑模式再压一层间距 */
+body.density-compact .step-line {
+  margin: 0.15mm 0;
+}
+
+body.density-compact .block {
+  margin-bottom: 0.45mm;
+}
+
+body.density-compact .path-col {
+  padding: 0.8mm 1.6mm;
+}
+
+body.density-compact .path-step {
+  margin: 0.2mm 0;
+}
+
+body.density-compact .fork {
+  padding: 0.7mm 1.6mm;
+  margin-bottom: 0.6mm;
+}
+
+body.density-compact .reflect {
+  padding: 0.7mm 1.6mm;
+}
+
+/* 舒适模式放宽 */
+body.density-comfort .step-line {
+  margin: 1.6mm 0;
+}
+
+body.density-comfort .block {
+  margin-bottom: 3mm;
+}
+
+body.density-comfort .path-col {
+  padding: 2.6mm 3mm;
+}
+
+body.density-comfort .fork {
+  padding: 2.2mm 3mm;
+  margin-bottom: 3mm;
+}
+
+body.density-comfort .reflect {
+  padding: 2.4mm 3mm;
+}
+
+.a-item + .a-item {
+  border-top: 0.3mm dashed #bbb;
+  padding-top: 3mm;
+}
+
+.a-item__head {
+  display: flex;
+  align-items: center;
+  gap: 2.5mm;
+  margin-bottom: 2mm;
+}
+
+.a-item__no {
+  font-size: 1.35em;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.a-item__tags {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5mm;
+  font-size: 0.9em;
+  color: #666;
+}
+
+.tag {
+  padding: 0.5mm 1.8mm;
+  border-radius: 1mm;
+  background: #eef4fb;
+  color: #2b6cb0;
+  white-space: nowrap;
+}
+
+.tag--warn {
+  background: #fdf0e8;
+  color: #b5561d;
+}
+
+.tag--ok {
+  background: #eaf6ee;
+  color: #1d7a3e;
+}
+
+/* 错误路径 vs 正确路径 */
+.path-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3mm;
+  margin-bottom: 2mm;
+}
+
+.path-col {
+  border: 0.25mm solid #ddd;
+  border-radius: 1.2mm;
+  padding: 1.6mm 2.2mm;
+  font-size: 1.05em;
+  line-height: 1.45;
+}
+
+.path-col--wrong {
+  background: #fdf6f5;
+  border-color: #e8c4bf;
+}
+
+.path-col--right {
+  background: #f4faf6;
+  border-color: #bcdcc8;
+}
+
+.path-col__title {
+  font-size: 0.88em;
+  font-weight: 700;
+  margin-bottom: 1.2mm;
+}
+
+.path-col--wrong .path-col__title {
+  color: #a3392c;
+}
+
+.path-col--right .path-col__title {
+  color: #1d7a3e;
+}
+
+.path-step {
+  color: #444;
+  margin: 0.6mm 0;
+}
+
+.path-step--fail {
+  color: #a3392c;
+}
+
+.path-step--ok {
+  color: #1d7a3e;
+}
+
+.fork {
+  margin-bottom: 1.6mm;
+  padding: 1.2mm 2.2mm;
+  background: #fff7e0;
+  border-left: 0.9mm solid #e0a83c;
+  border-radius: 0.8mm;
+  font-size: 1.05em;
+  line-height: 1.4;
+  color: #7a5310;
+}
+
+/* 解析区块 */
+.block {
+  margin-bottom: 1.3mm;
+}
+
+.block__label {
+  display: inline-block;
+  min-width: 8mm;
+  font-size: 0.95em;
+  font-weight: 700;
+  color: #2b6cb0;
+  margin-right: 1.5mm;
+}
+
+.block__body {
+  font-size: 1.02em;
+  line-height: 1.45;
+  color: #333;
+}
+
+.step-line {
+  display: flex;
+  gap: 2mm;
+  margin: 0.7mm 0;
+  font-size: 1.02em;
+  line-height: 1.42;
+}
+
+.step-line__no {
+  flex: none;
+  width: 4.5mm;
+  height: 4.5mm;
+  border-radius: 50%;
+  background: #eef4fb;
+  color: #2b6cb0;
+  font-size: 7pt;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.3mm;
+}
+
+.step-line__why {
+  color: #777;
+  font-size: 0.92em;
+}
+
+/* 复盘区 */
+.reflect {
+  margin-top: 1.5mm;
+  padding: 1.4mm 2.2mm;
+  background: #f7f7f9;
+  border-radius: 1mm;
+  font-size: 0.96em;
+  line-height: 1.42;
+  color: #555;
+}
+
+.reflect__label {
+  font-weight: 700;
+  color: #8a6d3b;
+  margin-right: 1.5mm;
+}
+
+/* ============================================================
+   打印
+   ============================================================ */
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  .toolbar,
+  .app-nav,
+  .preview-toolbar,
+  [data-noprint] {
+    display: none !important;
+  }
+
+  .app,
+  .app-body {
+    background: #fff;
+    padding: 0;
+    margin: 0;
+    max-width: none;
+    box-shadow: none;
+    /* 平时靠 100vh 撑满窗口，打印时必须放开 ——
+       不然整个文档按一屏高算，只会印出第一页 */
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .page-wrap {
+    min-height: 0;
+    background: transparent;
+    padding: 0;
+    gap: 0;
+    /*
+     * ⚠️ 必须从 flex 改回 block。
+     * Chromium 的打印分页在 flex 容器里不认子项的 break-before，
+     * 整块会被当成一页 —— 预览 5 页、打印面板却只显示 1 页，就是这个原因。
+     */
+    display: block;
+  }
+
+  /* ⚠️ 打印时去掉纸张内边距：边距由 printToPDF 的 margins 统一控制
+     （CSS @page margin 会覆盖 API margins，所以这里绝不能写 @page） */
+  .page {
+    width: auto;
+    height: auto;
+    /* ⚠️ 必须清掉 min-height，否则每张纸至少撑满 297mm，
+       内容不足一页时会多出一页空白 */
+    min-height: 0;
+    padding: 0;
+    box-shadow: none;
+    overflow: visible;
+    outline: none;
+  }
+
+  .page::before,
+  .page.is-overflow::after {
+    display: none;
+  }
+
+  /*
+   * ⚠️ 不再用 `.page + .page { break-before: page }` 强制一纸一页。
+   *
+   * 之前的问题：一张纸装不下所有题时，Chromium 会在纸内再切一刀，
+   * 结果是「上半页有内容 + 下半页空白 + 下一页没有页眉」——
+   * 导出 13 页里有 2 页纯空白就是这么来的。
+   *
+   * 现在改成内容连续流动，由浏览器自己按 A4 高度切分；
+   * 每道题 break-inside: avoid，保证不会被切成两半。
+   * 页眉页脚由 printToPDF 的 headerTemplate/footerTemplate 提供，每页都有。
+   */
+  .page + .page {
+    break-before: auto;
+    page-break-before: auto;
+  }
+
+  .page {
+    break-inside: auto;
+    margin: 0;
+  }
+
+  /* 题目 / 解析不跨页 —— 这是唯一需要保证的 */
+  .q-item,
+  .a-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* 小节标题不要和它下面的内容分到两页 */
+  .sheet-head,
+  .a-item__head {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* 知识卡页是排版死的（2×3），必须整页不拆 */
+  .card-grid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+/* ============================================================
+   知识卡页（一页 6 张，2 列 × 3 行，整张不裁剪）
+   ============================================================ */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  gap: 6mm;
+  flex: 1;
+  min-height: 0;
+  padding: 4mm 0;
+}
+
+.kcard {
+  border: 1px solid #e6e1d5;
+  border-radius: 3mm;
+  padding: 4.5mm 5mm;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  break-inside: avoid;
+}
+
+.kcard__head {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+}
+
+.kcard__type {
+  font-size: 8pt;
+  font-weight: 600;
+  padding: 0.8mm 2.4mm;
+  border-radius: 1.6mm;
+}
+
+.kcard__type--blue {
+  background: #e8f0f7;
+  color: #31668c;
+}
+
+.kcard__type--green {
+  background: #e6f2ec;
+  color: #2e7d5b;
+}
+
+.kcard__type--amber {
+  background: #fbf3dc;
+  color: #8a6420;
+}
+
+.kcard__subject {
+  font-size: 8pt;
+  color: #9aa5a1;
+}
+
+.kcard__title {
+  margin-top: 3mm;
+  font-size: 13pt;
+  font-weight: 600;
+  color: #16332f;
+  line-height: 1.4;
+}
+
+.kcard__text {
+  margin-top: 2mm;
+  font-size: 9.5pt;
+  line-height: 1.6;
+  color: #3a4a46;
+  overflow: hidden;
+}
+
+.kcard__formula {
+  margin-top: 2.5mm;
+  padding: 1.8mm 3mm;
+  border-radius: 2mm;
+  background: #faf8f2;
+  border: 1px solid #f0ede5;
+  font-size: 9.5pt;
+  color: #22302c;
+  font-family: "SF Mono", Menlo, monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kcard__src {
+  margin-top: auto;
+  padding-top: 2mm;
+  font-size: 8pt;
+  color: #b5aea1;
+}
+
+/* 打印页的题干配图 */
+.q-item__figures,
+.a-item__figures {
+  display: flex;
+  gap: 4mm;
+  margin-top: 3mm;
+  flex-wrap: wrap;
+}
+
+.q-item__figures img,
+.a-item__figures img {
+  /* 图再大也不能把一页撑爆 —— 超出的按比例缩 */
+  max-height: 52mm;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 1.5mm;
+}
+
+/* ============================================================
+   解析区的手写体
+   —— 跟认知复盘里那条约定一致：手写体只负责答案、解析、思路、考点，
+      题干保持正文体。字号沿用打印的 pt，不套屏幕上的 --hand-size。
+   ============================================================ */
+
+.a-item .step-line,
+.a-item .path-step,
+.a-item .block__body,
+.a-item .fork,
+.a-item .reflect {
+  font-family: var(--hand-font);
+  font-weight: var(--hand-weight);
+}
