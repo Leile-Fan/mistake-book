@@ -1,7 +1,10 @@
-# 打 tag（v*）或者手动触发时，在 macOS 和 Windows 上各打一份包，挂到 Release 上。
+# 打 tag（v*）或者手动触发时打 Windows 包，挂到 Release 上。
 #
-# 为什么不在本地交叉编译 Windows：mac 上打 win 要 wine 和一堆签名工具，
-# 网络一慢就卡死（实测超时 10 分钟）。交给 GitHub 的原生 runner 干净得多。
+# 为什么只有 Windows：
+#   这个账号的 macOS runner 一直分配不到 —— 试了 macos-latest / macos-14 / macos-13，
+#   排队十几分钟后都被 GitHub 取消，从没真正跑起来过。
+#   macOS 的 dmg 在 Mac 上本地打（npx electron-builder --mac），比排队靠谱。
+#   Windows 包没法在 Mac 上交叉编译（要 wine 和一堆签名工具，网络一慢就超时），所以交给 CI。
 
 name: Release
 
@@ -11,19 +14,8 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: macos-13
-            args: --mac
-            artifact: mac
-          - os: windows-latest
-            args: --win
-            artifact: win
-
-    runs-on: ${{ matrix.os }}
+  build-win:
+    runs-on: windows-latest
 
     steps:
       - uses: actions/checkout@v4
@@ -40,38 +32,33 @@ jobs:
         run: npm run build
 
       - name: 打包
-        run: npx electron-builder ${{ matrix.args }} --publish never
+        run: npx electron-builder --win --publish never
         env:
-          # 不签名、不公证，省掉证书配置
           CSC_IDENTITY_AUTO_DISCOVERY: false
 
       - name: 收集产物
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.artifact }}-build
-          path: |
-            dist/*.dmg
-            dist/*.zip
+          name: win-build
+          path: dist/*.zip
           if-no-files-found: error
 
   release:
-    needs: build
+    needs: build-win
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     permissions:
       contents: write
 
     steps:
-      - name: 下载全部产物
+      - name: 下载产物
         uses: actions/download-artifact@v4
         with:
           path: dist
           merge-multiple: true
 
       - name: 挂到 Release
-        uses: softprops/action-gh-release@v2
+        uses: actions/softprops/action-gh-release@v2
         with:
-          files: |
-            dist/*.dmg
-            dist/*.zip
+          files: dist/*.zip
           generate_release_notes: true
