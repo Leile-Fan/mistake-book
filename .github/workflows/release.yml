@@ -58,7 +58,7 @@ jobs:
           merge-multiple: true
 
       - name: 挂到 Release
-        uses: actions/softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v2
         with:
           files: dist/*.zip
           generate_release_notes: true
