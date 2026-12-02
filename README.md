@@ -28,8 +28,10 @@
 
 | 平台 | 文件 | 说明 |
 |---|---|---|
-| macOS（Apple 芯片） | `我的错题本-0.1.0-arm64.dmg` | 打开后把图标拖进「应用程序」 |
-| Windows（64 位） | `我的错题本-0.1.0-win.zip` | 解压后双击 `我的错题本.exe`，免安装 |
+| macOS（Apple 芯片） | `mistake-book-0.1.0-arm64.dmg` | 打开后把图标拖进「应用程序」 |
+| Windows（64 位） | `mistake-book-0.1.0-win-x64.zip` | 解压后双击 `我的错题本.exe`，免安装 |
+
+下载地址：[Releases](https://github.com/Leile-Fan/mistake-book/releases)
 
 > 首次打开提示「无法验证开发者」：右键点图标 → 打开，或者到「系统设置 → 隐私与安全性」放行。
 
