@@ -1,81 +1,85 @@
 # 我的错题本
 
-给初中/小学孩子用的错题复盘系统。macOS 桌面应用。
+给初中 / 小学孩子用的错题复盘桌面应用。拍一张卷子，孩子自己核对、复盘、按间隔重做；家长在另一侧看错因和进度。
 
-> 完整方案见 `~/.claude/plans/eager-soaring-cosmos.md`
+数据全在本机（iCloud 同步），只有识别和讲解会调 AI。
 
----
+## 它做什么
 
-## 当前进度
+### 孩子端
 
-**P0 排版原型 · 已完成（2026-11-19）**
+- **交题**：拍照、⌘V 粘贴、导入 PDF / 图片，或者直接说出来、打出来
+- **核对**：AI 认完一题一题过。框拖错了能挪，字认错了能改，不想要的点 ×
+- **元认知复盘**：先问「你当时是什么情况」，再问卡在哪一步，最后才给解析
+- **间隔复习**：做对一次拉长间隔（1 → 3 → 7 → 15 → 30 → 60 天），做错掉回明天。下次哪天复习可以自己定
+- **错题本**：按科目归档，挑几道打成一本错题集
+- **问一道题**：不会的题拍下来，给思路、考点、分步和答案
 
-用假数据渲染两页 A4，验证打印链路。**不含任何业务逻辑**。
+### 家长端
 
-## 运行
+- **今日复核**：孩子拿不准的题先过一遍
+- **错题题库**：按科目 / 状态 / 错因筛，能直接改题干和答案
+- **错因分析**：按「怎么错的」统计，不是按科目
+- **改进计划**：看完分析跟孩子定措施，到日子回看有没有做到
+- **打印中心**：纯题卷 + 详解页，A4 排版，配图跟着题干走
+- **知识卡片**：复盘时顺手提炼的结论，能单独打印
+
+## 下载
+
+| 平台 | 文件 | 说明 |
+|---|---|---|
+| macOS（Apple 芯片） | `我的错题本-0.1.0-arm64.dmg` | 打开后把图标拖进「应用程序」 |
+| Windows（64 位） | `我的错题本-0.1.0-win.zip` | 解压后双击 `我的错题本.exe`，免安装 |
+
+> 首次打开提示「无法验证开发者」：右键点图标 → 打开，或者到「系统设置 → 隐私与安全性」放行。
+
+## 第一次用要配一个东西
+
+打开「家长模式 → 设置 → AI 服务」，填一个模型服务的 Key：
+
+- **阿里百炼**（DashScope）或 **DeepSeek**，二选一
+- Key 用 macOS 钥匙串（Windows 用系统凭据库）加密存在本机，明文不出主进程
+- 识别和讲解可以用不同的服务商
+
+不填 Key 也能用，只是拍完的卷子认不出来。
+
+## 数据放在哪
+
+```
+~/Library/Mobile Documents/com~apple~CloudDocs/错题本/<孩子>/
+├ questions/<科目>/<年月>/<id>.md   一题一档
+├ images/                            原卷图
+├ cards/                             知识卡片
+└ inbox/                             还没核对的卷子
+```
+
+每道题是一个 Markdown 文件：frontmatter 记状态、复习计划、错因；正文记题干、我的答案、标准答案、解题步骤。用 Obsidian 直接打开就能看。
+
+## 开发
 
 ```bash
-# ⚠️ 必须先 unset，否则 Electron 会以 Node 模式启动并报
-#    "does not provide an export named 'BrowserWindow'"
-unset ELECTRON_RUN_AS_NODE
+unset ELECTRON_RUN_AS_NODE   # 不 unset 的话 Electron 会以 Node 模式启动
 
-npm run dev          # 开发（热更新）
-npm run build        # 构建
+npm install
+npm run dev                  # 开发，热更新
+npm run typecheck            # 类型检查
+npm run build                # 构建
 
-# 自动化冒烟：启动 → 导出两种密度的 PDF → 退出
-P0_AUTO_EXPORT=1 npx electron-vite preview
+npx electron-builder --mac --win   # 打包
 ```
 
-PDF 输出到 `~/Desktop/我的错题本-P0-<密度>-<日期>.pdf`。
+主进程改动要重启 dev server，渲染层改动热更新。
 
-## P0 验证结论
+### 本地 OCR（可选）
 
-| 项 | 结果 |
-|---|---|
-| A4 尺寸 | ✅ 595×842pt |
-| 左侧 25mm 装订边 | ✅ 内容起点对齐 |
-| 中文字体 | ✅ PingFang SC |
-| KaTeX 公式（分式 / 方程组 cases / 上下标） | ✅ 全部正确 |
-| 页眉页脚 + 页码 | ✅ 「第 X 页 / 共 Y 页」自动算 |
-| 背景 | ✅ 纯白（见下方坑 1、2） |
-| **一页两题（10pt）** | ✅ **可行**，两题含完整解析后底部仍有约 60mm 余量 |
-| 一页一题（11pt） | ✅ 可行，但每题只用上半页，浪费纸 |
+`python/` 下有一套 PaddleOCR 离线识别，默认关闭。纯 CPU 上一页要 50 秒左右，比云端慢得多，只在完全离线的场景有意义。要用的话按 `python/README.md` 自己建虚拟环境。
 
-**结论：默认一页两题 10pt；某题内容超长时由 Chromium 自动分页降级为一页一题。**
+## 技术栈
 
-## P0 踩过的四个坑（都已修）
+Electron 44 · React 19 · TypeScript · electron-vite · zod
 
-1. **`BrowserWindow` 的 `backgroundColor` 会被打进 PDF** —— 窗口设成 `#e8e8ea`，导出的 PDF 整页都是灰的。必须用 `#ffffff`。
-2. **`body` 的背景色会涂满整张纸**，连 `printToPDF` 的页边距区都染上。灰色预览底要挂在 `.page-wrap` 上，不能挂 `body`。
-3. **`headerTemplate` 渲染在内容区内**，不需要自己再补 25mm 的 `padding-left`，否则页眉比正文右移 25mm。
-4. `preferCSSPageSize` 必须保持 `false`，且 CSS 里不能写 `@page { margin }` —— 否则会覆盖 API 的 margins（这条方案里已预警，实现时避开了）。
+界面有浅色（柔和便当盒）和深色（毛玻璃幻彩）两套主题，右上角的太阳 / 月亮切换，选择记在本机。
 
-## 结构
+## 许可
 
-```
-src/
-├── main/index.ts          主进程：窗口 + printToPDF
-├── preload/index.ts       contextBridge 白名单
-└── renderer/src/
-    ├── App.tsx            工具栏 + 两页纸张 + 密度切换
-    ├── styles.css         全部版式
-    ├── components/Tex.tsx KaTeX 渲染（含字号容错）
-    └── print/
-        ├── p0-data.ts     P0 假数据（两道初一题）
-        ├── QuestionSheet.tsx  纯题卷
-        └── AnalysisSheet.tsx  解析页
-```
-
-## 打印参数（printToPDF）
-
-```ts
-{
-  pageSize: 'A4',
-  printBackground: true,     // 不开会丢背景色和边框
-  margins: { top: 0.591, bottom: 0.591, left: 0.984, right: 0.591 },  // 英寸
-  preferCSSPageSize: false,
-  displayHeaderFooter: true
-}
-```
-
-25mm = 0.984in，15mm = 0.591in。
+MIT

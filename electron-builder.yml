@@ -11,6 +11,10 @@ files:
   - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
   - '!build/icon.iconset/*'
   - '!build/icon.svg'
+  # 本地 OCR 的虚拟环境：几千个符号链接指回系统 Python，打进包会报
+  # 「denied access to unsafe path」。OCR 默认关着，用户要用时按 python/README 自建。
+  - '!python/.venv/**'
+  - '!python/__pycache__/**'
 mac:
   target: dmg
   icon: build/icon.icns
@@ -24,6 +28,13 @@ mac:
     NSDownloadsFolderUsageDescription: 用于读取错题照片
 dmg:
   artifactName: ${name}-${version}-${arch}.${ext}
+# Windows：先在 mac 上打免安装的 zip。
+# nsis 安装包在非 Windows 上编要 wine，这台机器没装，zip 解压即用。
+win:
+  target:
+    - target: zip
+      arch: [x64]
+  icon: build/icon.ico
 # ⚠️ 必须关掉：默认会对原生模块（sharp 等）跑 @electron/rebuild，
 # 它会去网上下 prebuild，国内网络经常超时，整个打包就卡死在这儿。
 # 这个项目运行时不需要任何原生模块（SQLite 用的是 Electron 内置的 node:sqlite）。

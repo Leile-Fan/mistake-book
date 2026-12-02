@@ -9,7 +9,8 @@ dist/
 # 系统
 .DS_Store
 
-# Python（本地 OCR 服务的缓存）
+# Python（本地 OCR）
+python/.venv/
 python/__pycache__/
 python/*.pyc
 
